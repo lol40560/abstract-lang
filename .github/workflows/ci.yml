@@ -1,0 +1,49 @@
+name: 驗牌
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  interpreter:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.11', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: abstract test examples
+      - run: python benchmarks/run.py
+  extension:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: vscode-extension/package-lock.json
+      - uses: astral-sh/setup-uv@v6
+      - run: npm ci
+        working-directory: vscode-extension
+      - run: npx playwright install --with-deps chromium
+        working-directory: vscode-extension
+      - run: npm test
+        working-directory: vscode-extension
+      - run: scripts/release.sh
+      - run: npm test
+        working-directory: website
+      - run: npm audit --audit-level moderate
+        working-directory: website
+      - run: npm audit --audit-level moderate
+        working-directory: vscode-extension
+      - run: docker build -f playground/Dockerfile -t abstract-lab-ci .
+      - run: docker run -d --name abstract-lab-ci -p 127.0.0.1:3000:3000 -v "$PWD/examples:/home/workspace" abstract-lab-ci
+      - run: node --test test/ide.e2e.cjs
+        working-directory: vscode-extension

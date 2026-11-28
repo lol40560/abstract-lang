@@ -1,0 +1,32 @@
+(* 抽象 0.2。大寫名稱是正規化的詞法記號。 *)
+program    = { statement }, EOF ;
+statement  = [ EXPORT ], ( declaration | function | structure )
+           | IF, expr, THEN, block, { ELIF, expr, THEN, block }, [ ELSE, block ], END, "." 
+           | WHILE, expr, THEN, block, END, "."
+           | FOR, binding, IN, expr, THEN, block, END, "."
+           | TRY, block, ( CATCH, ID, block, [ FINALLY, block ] | FINALLY, block ), END, "."
+           | MATCH, expr, THEN, { CASE, expr, THEN, block }, [ ELSE, block ], END, "."
+           | ( PRINT | THROW | ASSERT ), expr, "."
+           | RETURN, [ expr ], "." | ( BREAK | CONTINUE ), "."
+           | IMPORT, ( ID | STRING ), [ AS, ID ], "."
+           | expr, [ ( "=" | "+=" | "-=" | "*=" | "/=" ), expr ], "." ;
+declaration = ( VAR | CONST ), binding, [ ":", ID ], "=", expr, "." ;
+binding    = ID | "[", ID, { ",", ID }, [ "," ], "]"
+           | "{", ( ID | STRING ), [ ":", ID ], { ",", ( ID | STRING ), [ ":", ID ] }, [ "," ], "}" ;
+function   = FN, ID, params, block, END, "." ;
+params     = "(", [ param, { ",", param }, [ "," ] ], ")" ;
+param      = [ "..." ], ID, [ ":", ID ], [ "=", expr ] ;
+structure  = STRUCT, ID, params, "." ;
+block      = { statement } ;
+expr       = prefix, { postfix | binary, prefix } ;
+prefix     = NUMBER | STRING | ID | TRUE | FALSE | NULL | INPUT, "(", [ expr ], ")"
+           | ( "-" | "+" | "!" | FALSE ), expr
+           | "(", expr, ")" | "[", [ exprs ], "]"
+           | "{", [ expr, ":", expr, { ",", expr, ":", expr }, [ "," ] ], "}"
+           | SET, "{", [ exprs ], "}" | FN, params, block, END ;
+postfix    = "(", [ exprs ], ")" | "::", ID
+           | "[", ( expr | [ expr ], ":", [ expr ], [ ":", [ expr ] ] ), "]" ;
+exprs      = expr, { ",", expr }, [ "," ] ;
+binary     = "||" | "&&" | "==" | "!=" | ">" | "<" | ">=" | "<=" | ".."
+           | "+" | "-" | "*" | "/" | "%" | "**" ;
+(* 運算優先序見 LANGUAGE_SPEC.md。STRING 支援 ${expr}。 *)

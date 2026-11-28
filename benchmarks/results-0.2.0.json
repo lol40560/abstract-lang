@@ -1,0 +1,363 @@
+{
+  "machine": "Apple M5",
+  "system": "macOS-27.2.1-arm64-arm-64bit",
+  "python": "3.11.16",
+  "node": "v24.20.0",
+  "repeats": 3,
+  "startup_ms": {
+    "Python": 10.911,
+    "Node": 22.391,
+    "抽象 CLI": 26.536
+  },
+  "workloads": {
+    "費氏數列": {
+      "interpreter": {
+        "wall_ms": 52.694,
+        "peak_rss_kib": 21952.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 10.426,
+        "peak_rss_kib": 14752.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 24.394,
+        "peak_rss_kib": 46800.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 56.554,
+        "peak_rss_kib": 22128.0,
+        "compile_ms": 0.032
+      },
+      "python": {
+        "wall_ms": 13.192,
+        "peak_rss_kib": 15328.0,
+        "compile_ms": 0.044
+      },
+      "javascript": {
+        "wall_ms": 25.763,
+        "peak_rss_kib": 52944.0,
+        "compile_ms": 0.041
+      }
+    },
+    "階乘": {
+      "interpreter": {
+        "wall_ms": 26.525,
+        "peak_rss_kib": 21664.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 10.41,
+        "peak_rss_kib": 14752.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 23.475,
+        "peak_rss_kib": 46192.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 27.307,
+        "peak_rss_kib": 21888.0,
+        "compile_ms": 0.024
+      },
+      "python": {
+        "wall_ms": 10.464,
+        "peak_rss_kib": 15344.0,
+        "compile_ms": 0.041
+      },
+      "javascript": {
+        "wall_ms": 23.165,
+        "peak_rss_kib": 45952.0,
+        "compile_ms": 0.044
+      }
+    },
+    "整數運算": {
+      "interpreter": {
+        "wall_ms": 33.352,
+        "peak_rss_kib": 21648.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 10.116,
+        "peak_rss_kib": 14736.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 23.429,
+        "peak_rss_kib": 47024.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 42.322,
+        "peak_rss_kib": 21776.0,
+        "compile_ms": 0.024
+      },
+      "python": {
+        "wall_ms": 13.503,
+        "peak_rss_kib": 15312.0,
+        "compile_ms": 0.043
+      },
+      "javascript": {
+        "wall_ms": 24.395,
+        "peak_rss_kib": 52816.0,
+        "compile_ms": 0.043
+      }
+    },
+    "字串操作": {
+      "interpreter": {
+        "wall_ms": 26.915,
+        "peak_rss_kib": 21760.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.974,
+        "peak_rss_kib": 14736.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 22.343,
+        "peak_rss_kib": 46096.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 28.257,
+        "peak_rss_kib": 21872.0,
+        "compile_ms": 0.02
+      },
+      "python": {
+        "wall_ms": 10.415,
+        "peak_rss_kib": 15296.0,
+        "compile_ms": 0.041
+      },
+      "javascript": {
+        "wall_ms": 22.636,
+        "peak_rss_kib": 46416.0,
+        "compile_ms": 0.042
+      }
+    },
+    "陣列查詢": {
+      "interpreter": {
+        "wall_ms": 27.838,
+        "peak_rss_kib": 21712.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.876,
+        "peak_rss_kib": 14752.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 22.24,
+        "peak_rss_kib": 46208.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 31.704,
+        "peak_rss_kib": 21808.0,
+        "compile_ms": 0.027
+      }
+    },
+    "字典查詢": {
+      "interpreter": {
+        "wall_ms": 27.229,
+        "peak_rss_kib": 21712.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.79,
+        "peak_rss_kib": 14720.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 21.611,
+        "peak_rss_kib": 46144.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 30.02,
+        "peak_rss_kib": 21888.0,
+        "compile_ms": 0.025
+      }
+    },
+    "排序": {
+      "interpreter": {
+        "wall_ms": 25.582,
+        "peak_rss_kib": 21792.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.483,
+        "peak_rss_kib": 14736.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 23.481,
+        "peak_rss_kib": 46192.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 26.767,
+        "peak_rss_kib": 21712.0,
+        "compile_ms": 0.012
+      }
+    },
+    "遞迴": {
+      "interpreter": {
+        "wall_ms": 26.176,
+        "peak_rss_kib": 21776.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.517,
+        "peak_rss_kib": 14704.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 21.861,
+        "peak_rss_kib": 46272.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 27.223,
+        "peak_rss_kib": 21984.0,
+        "compile_ms": 0.022
+      },
+      "python": {
+        "wall_ms": 10.261,
+        "peak_rss_kib": 15312.0,
+        "compile_ms": 0.034
+      },
+      "javascript": {
+        "wall_ms": 22.269,
+        "peak_rss_kib": 46016.0,
+        "compile_ms": 0.038
+      }
+    },
+    "函式呼叫": {
+      "interpreter": {
+        "wall_ms": 29.515,
+        "peak_rss_kib": 21728.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.596,
+        "peak_rss_kib": 14736.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 22.744,
+        "peak_rss_kib": 46448.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 32.094,
+        "peak_rss_kib": 21856.0,
+        "compile_ms": 0.022
+      },
+      "python": {
+        "wall_ms": 10.417,
+        "peak_rss_kib": 15312.0,
+        "compile_ms": 0.042
+      },
+      "javascript": {
+        "wall_ms": 22.77,
+        "peak_rss_kib": 48416.0,
+        "compile_ms": 0.046
+      }
+    },
+    "迴圈": {
+      "interpreter": {
+        "wall_ms": 28.175,
+        "peak_rss_kib": 21744.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.714,
+        "peak_rss_kib": 14720.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 22.306,
+        "peak_rss_kib": 46848.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 33.196,
+        "peak_rss_kib": 21792.0,
+        "compile_ms": 0.021
+      },
+      "python": {
+        "wall_ms": 10.806,
+        "peak_rss_kib": 15280.0,
+        "compile_ms": 0.028
+      },
+      "javascript": {
+        "wall_ms": 22.723,
+        "peak_rss_kib": 49232.0,
+        "compile_ms": 0.029
+      }
+    },
+    "模組載入": {
+      "interpreter": {
+        "wall_ms": 25.449,
+        "peak_rss_kib": 21696.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 9.749,
+        "peak_rss_kib": 14784.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 22.042,
+        "peak_rss_kib": 46176.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 27.133,
+        "peak_rss_kib": 21872.0,
+        "compile_ms": 0.009
+      }
+    },
+    "整數直線": {
+      "interpreter": {
+        "wall_ms": 31.447,
+        "peak_rss_kib": 21632.0,
+        "compile_ms": null
+      },
+      "native-python": {
+        "wall_ms": 10.117,
+        "peak_rss_kib": 14720.0,
+        "compile_ms": null
+      },
+      "native-javascript": {
+        "wall_ms": 22.641,
+        "peak_rss_kib": 46224.0,
+        "compile_ms": null
+      },
+      "vm": {
+        "wall_ms": 26.835,
+        "peak_rss_kib": 21856.0,
+        "compile_ms": 0.009
+      },
+      "python": {
+        "wall_ms": 10.143,
+        "peak_rss_kib": 15280.0,
+        "compile_ms": 0.018
+      },
+      "javascript": {
+        "wall_ms": 21.78,
+        "peak_rss_kib": 45840.0,
+        "compile_ms": 0.018
+      },
+      "wasm": {
+        "wall_ms": 24.064,
+        "peak_rss_kib": 48640.0,
+        "compile_ms": 0.021
+      }
+    }
+  }
+}

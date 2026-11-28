@@ -1,0 +1,8 @@
+**
+!playground/
+!playground/Dockerfile
+!playground/artifacts/
+!playground/artifacts/*.whl
+!playground/artifacts/*.vsix
+!playground/defaults/
+!playground/defaults/package.json

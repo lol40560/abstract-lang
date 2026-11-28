@@ -1,0 +1,122 @@
+{
+  "scopeName": "source.abstract",
+  "name": "抽象",
+  "patterns": [
+    {
+      "name": "comment.line.abstract",
+      "match": "(?:#|//).*$"
+    },
+    {
+      "name": "variable.other.abstract",
+      "match": "`[^`]+`"
+    },
+    {
+      "name": "constant.numeric.abstract",
+      "match": "(?<![\\p{L}\\p{N}_])[0-9]+(?:\\.[0-9]+)?(?:[eE][+-]?[0-9]+)?"
+    },
+    {
+      "name": "string.quoted.abstract",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.abstract",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.abstract",
+          "begin": "\\$\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.abstract",
+      "begin": "'",
+      "end": "'|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.abstract",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.abstract",
+          "begin": "\\$\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.abstract",
+      "begin": "「",
+      "end": "」|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.abstract",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.abstract",
+          "begin": "\\$\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.abstract",
+      "begin": "『",
+      "end": "』|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.abstract",
+          "match": "\\\\."
+        },
+        {
+          "name": "meta.interpolation.abstract",
+          "begin": "\\$\\{",
+          "end": "\\}",
+          "patterns": [
+            {
+              "include": "$self"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "storage.type.abstract",
+      "match": "(?<![\\p{L}\\p{N}\\p{M}_])(?:吾有|變數|給到|常數|焊死|函式|起手|整活|結構|人設|定|術|物)(?![\\p{L}\\p{N}\\p{M}_])"
+    },
+    {
+      "name": "constant.language.abstract",
+      "match": "(?<![\\p{L}\\p{N}\\p{M}_])(?:包的|並非|空值|虛無|然|真|非|假|無)(?![\\p{L}\\p{N}\\p{M}_])"
+    },
+    {
+      "name": "support.function.abstract",
+      "match": "(?<![\\p{L}\\p{N}\\p{M}_])(?:麥克風給你|我要驗牌|開香檳|等你說|去重桶|輸出|銳評|發言|輸入|斷言|集合|曰|問|驗|集)(?![\\p{L}\\p{N}\\p{M}_])"
+    },
+    {
+      "name": "keyword.control.abstract",
+      "match": "(?<![\\p{L}\\p{N}\\p{M}_])(?:當條件成立|否則如果|退一萬步|實在不行|無限續杯|挨個點名|接著奏樂|對號入座|再不然|給你了|拉完了|試試水|這一款|如果|要是|假如|又若|否則|不然|那麼|直接|一直|遍歷|對於|逐個|返回|交卷|跳出|繼續|接著|拋出|紅溫|嘗試|試試|捕捉|兜底|接鍋|匯入|搖人|匯出|公開|上架|結束|之中|裡面|別名|掛名|比對|情形|對上|終試|最後|收尾|若|則|就|當|歸|止|寄|續|擲|試|捕|引|出|終|收|於|為|辨|逢)(?![\\p{L}\\p{N}\\p{M}_])"
+    },
+    {
+      "name": "keyword.operator.abstract",
+      "match": "(?<![\\p{L}\\p{N}\\p{M}_])(?:大於等於|小於等於|不等於|等於|大於|小於|加|減|乘|除|餘|冪|且|或)(?![\\p{L}\\p{N}\\p{M}_])"
+    }
+  ]
+}

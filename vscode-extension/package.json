@@ -1,0 +1,278 @@
+{
+  "name": "abstract-lang",
+  "publisher": "abstract-lang",
+  "displayName": "抽象實驗室",
+  "description": "抽象語言的編輯、執行、方言轉換與來源除錯工具",
+  "version": "0.2.0",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.96.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "Formatters"
+  ],
+  "main": "./dist/desktop.cjs",
+  "browser": "./dist/browser.cjs",
+  "extensionKind": [
+    "workspace",
+    "ui"
+  ],
+  "activationEvents": [
+    "onDebug:abstract"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    }
+  },
+  "contributes": {
+    "languages": [
+      {
+        "id": "abstract",
+        "aliases": [
+          "抽象",
+          "Abstract Lang"
+        ],
+        "extensions": [
+          ".抽",
+          ".abs"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "abstract",
+        "scopeName": "source.abstract",
+        "path": "./syntaxes/abstract.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "abstract",
+        "path": "./snippets.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "abstract.run",
+        "title": "執行",
+        "category": "抽象",
+        "icon": "$(play)"
+      },
+      {
+        "command": "abstract.stop",
+        "title": "停止",
+        "category": "抽象",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "abstract.check",
+        "title": "檢查語法",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.format",
+        "title": "格式化",
+        "category": "抽象",
+        "icon": "$(list-flat)"
+      },
+      {
+        "command": "abstract.convert",
+        "title": "預覽方言轉換",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.debug",
+        "title": "除錯",
+        "category": "抽象",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "abstract.ast",
+        "title": "檢查語法樹與記號",
+        "category": "抽象",
+        "icon": "$(type-hierarchy)"
+      },
+      {
+        "command": "abstract.rank",
+        "title": "程式碼評級",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.docs",
+        "title": "搜尋抽象聖經",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.examples",
+        "title": "開啟範例",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.share",
+        "title": "複製分享文字",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.openShare",
+        "title": "開啟分享文字",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.exportProject",
+        "title": "匯出專案",
+        "category": "抽象"
+      },
+      {
+        "command": "abstract.importProject",
+        "title": "匯入專案",
+        "category": "抽象"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "abstract.run",
+          "when": "editorLangId == abstract",
+          "group": "navigation@10"
+        },
+        {
+          "command": "abstract.stop",
+          "when": "editorLangId == abstract",
+          "group": "navigation@11"
+        },
+        {
+          "command": "abstract.format",
+          "when": "editorLangId == abstract",
+          "group": "navigation@12"
+        },
+        {
+          "command": "abstract.debug",
+          "when": "editorLangId == abstract",
+          "group": "navigation@13"
+        },
+        {
+          "command": "abstract.ast",
+          "when": "editorLangId == abstract",
+          "group": "navigation@14"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "abstract.run",
+        "key": "ctrl+enter",
+        "mac": "cmd+enter",
+        "when": "editorTextFocus && editorLangId == abstract"
+      },
+      {
+        "command": "abstract.stop",
+        "key": "ctrl+alt+escape",
+        "when": "editorLangId == abstract"
+      }
+    ],
+    "breakpoints": [
+      {
+        "language": "abstract"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "abstract",
+        "label": "抽象・何意味",
+        "languages": [
+          "abstract"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "要除錯的來源檔"
+              },
+              "stopOnEntry": {
+                "type": "boolean",
+                "default": true,
+                "description": "在第一個陳述式暫停"
+              }
+            }
+          }
+        }
+      }
+    ],
+    "views": {
+      "explorer": [
+        {
+          "id": "abstract.tree",
+          "name": "抽象語法樹"
+        },
+        {
+          "id": "abstract.history",
+          "name": "抽象執行紀錄"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "抽象實驗室",
+      "properties": {
+        "abstract.dialect": {
+          "type": "string",
+          "enum": [
+            "抽象",
+            "白話",
+            "文言",
+            "抽象 1.0",
+            "實驗"
+          ],
+          "default": "抽象",
+          "description": "預設轉換方言。"
+        },
+        "abstract.personality": {
+          "type": "string",
+          "enum": [
+            "正經",
+            "文言",
+            "抽象",
+            "紅溫"
+          ],
+          "default": "正經",
+          "description": "診斷風格。"
+        },
+        "abstract.trace": {
+          "type": "boolean",
+          "default": false,
+          "description": "在執行紀錄保留來源陳述式軌跡。"
+        },
+        "abstract.python": {
+          "type": "string",
+          "default": "python3",
+          "scope": "machine",
+          "description": "來源除錯使用已安裝 Abstract Lang 的 Python 路徑。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "package": "npm run build && vsce package --no-dependencies --allow-missing-repository",
+    "test": "npm run build && node --test test/*.test.cjs"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "4.1.1",
+    "esbuild": "0.28.2",
+    "playwright": "1.58.2",
+    "pyodide": "0.27.7"
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "overrides": {
+    "minimatch": "11.0.9"
+  }
+}

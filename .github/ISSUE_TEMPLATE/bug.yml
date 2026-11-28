@@ -1,0 +1,15 @@
+name: 回報問題
+description: 提交可重現的語言或工具問題
+body:
+  - type: input
+    id: version
+    attributes:
+      label: 抽象版本、執行後端與作業系統
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: 最小可重現來源、重現指令及結果
+    validations:
+      required: true

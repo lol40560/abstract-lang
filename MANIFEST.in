@@ -1,0 +1,8 @@
+include README.md LICENSE GRAMMAR.ebnf LANGUAGE_SPEC.md SECURITY.md CHANGELOG.md ARCHITECTURE.md
+include AGENTS.md CHECKLIST.md CONTRIBUTING.md
+recursive-include docs *.md
+recursive-include examples *.抽 *.abs *.md *.json
+recursive-include tests *.py *.抽 *.abs *.json
+recursive-include benchmarks *.py *.json
+recursive-include packages *.抽 *.abs *.json *.md
+global-exclude *.py[cod]

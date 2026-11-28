@@ -1,0 +1,20 @@
+name: 功能建議
+description: 提出語言、工具或文件改進
+title: "[功能] "
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: 使用情境與目前遇到的問題
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 預期行為或最小範例
+    validations:
+      required: true
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: 已知相容性影響

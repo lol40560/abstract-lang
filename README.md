@@ -4,6 +4,7 @@
 
 一門以繁體中文為載體、文言文為骨架、簡中互聯網抽象文化為靈魂的程式語言。抽象器以 Python 3.11+ 實作，抽象世界直接執行自己的語法樹。語言核心可離線使用，MIT 授權。
 
+Abstract Lang is an MIT-licensed programming language with interoperable Traditional Chinese, Classical Chinese, and internet-inspired dialects. It includes a reference interpreter, a bytecode VM, and a browser compiler explorer.
 
 
 ## 快速開始
@@ -70,3 +71,38 @@
 - [安裝與靜態部署](docs/安裝.md)
 - [VM、轉譯與 Wasm 支援範圍](docs/後端.md)
 - [效能測試與量測方法](docs/效能.md)
+
+
+## 三種方言
+
+以下程式皆輸出「你好，世界」。不同方言可在同一來源檔混用。
+
+| 方言 | 範例 |
+| --- | --- |
+| 文言 | `曰「你好，世界」。` |
+| 白話 | `輸出「你好，世界」。` |
+| 抽象 | `銳評「你好，世界」。` |
+
+## 執行與編譯後端
+
+| 後端 | 支援狀態 | 使用方式 |
+| --- | --- | --- |
+| Python 參考直譯器 | 完整語言規格 | `abstract run 程式.抽` |
+| 堆疊 VM | 部分語法，包含閉包、固定參數函式與捕捉例外 | `abstract run 程式.抽 --backend vm` |
+| Python／JavaScript 轉譯 | 可攜純量、條件、while 與頂層函式子集 | `abstract transpile 程式.抽 --target python` 或 `--target javascript` |
+| WebAssembly | 實驗性直線 i32 子集 | `abstract compile 程式.抽 --target wasm -o 程式.wasm` |
+| C11 原生／組合語言 | 實驗性直線 i32 子集，需本機 `cc` | `abstract compile 程式.抽 --target native -o 程式` 或 `--target assembly` |
+
+未支援的後端功能會回報 E4001。完整支援表與範例見 [執行後端](docs/後端.md)。
+
+## 專案架構
+
+- `abstract/` 收錄語言核心、執行後端、CLI 與 LSP。
+- `bootstrap/` 收錄抽象自製編譯器及建置驗證。
+- `website/` 收錄靜態官網、Playground 和編譯器實驗室。
+- `vscode-extension/` 與 `playground/` 分別提供編輯器擴充與 OpenVSCode Server。
+- `tests/`、`examples/`、`benchmarks/` 收錄測試、相容性樣本與實測資料。
+
+## 0.3.0 已知限制
+
+Stage 1 是整數子集編譯器，Stage 2 自編譯仍受陣列語法限制。瀏覽器可比較直譯器、VM 和 Wasm；Python、JavaScript 與原生 C 可檢視來源。回放最多保留最近 180 個事件，供唯讀檢查。詳見 [發行說明](RELEASE-0.3.0.md)。

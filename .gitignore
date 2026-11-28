@@ -8,3 +8,35 @@ node_modules/
 *.vsix
 .vscode-test*/
 .哈基包/
+
+# Python 與測試工具
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+.coverage
+.coverage.*
+htmlcov/
+test-results/
+playwright-report/
+
+# 本機設定、快取與暫存
+.env
+.env.*
+!.env.example
+.DS_Store
+.cache/
+.tmp/
+tmp/
+*.log
+*.swp
+*.tmp
+*.bak
+
+# 發行產物由 GitHub Releases 提供
+*.whl
+abstract-lang-*-source.zip
+abstract-lang-*-website.zip
+abstract_lang-*.tar.gz

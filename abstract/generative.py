@@ -15,7 +15,7 @@ def programs(seed, count):
 
     def expression(depth):
         if not depth or rng.randrange(4) == 0:
-            n = rng.randrange(-25, 26)
+            n = rng.randrange(-10, 11)
             return str(n), n
         a, x = expression(depth - 1)
         b, y = expression(depth - 1)

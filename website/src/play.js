@@ -420,23 +420,30 @@ if ($("compile-view")) {
   $("compare").addEventListener("click", () => operation("compare", {}, result => {
     const panel = inspection("後端執行比較");
     let wasm;
-    const render = (name, output) => {
+    const render = (name, output, timing) => {
       const heading = document.createElement("h3"), data = document.createElement("pre");
       heading.textContent = name;
       data.textContent = output;
       panel.append(heading,data);
+      if (timing !== undefined) {
+        const meta = document.createElement("small");
+        meta.textContent = timing.toFixed(2) + " ms，本次量測";
+        panel.append(meta);
+      }
     };
     const describe = r => r.ok ? r.output : r.diagnostic?.code + " " + r.diagnostic?.message;
-    render("參考直譯器",describe(result.runs.interpreter));
-    render("VM",describe(result.runs.vm));
+    render("參考直譯器",describe(result.runs.interpreter),result.runs.interpreter.milliseconds);
+    render("VM",describe(result.runs.vm),result.runs.vm.milliseconds);
+    let wasmTime;
     if (result.wasm) {
-      const out = [];
+      const out = [], started = performance.now();
       const instance = new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(result.wasm)),
         {env:{print_i32:value => out.push(String(value))}});
       instance.exports.run();
       wasm = out.map(value => value+"\n").join("");
+      wasmTime = performance.now() - started;
     }
-    render("WebAssembly", wasm ?? (result.wasm_error?.code + " " + result.wasm_error?.message));
+    render("WebAssembly（含載入）", wasm ?? (result.wasm_error?.code + " " + result.wasm_error?.message),wasmTime);
     status(result.runs.interpreter.ok && result.runs.vm.ok && wasm !== undefined &&
       result.runs.interpreter.output === result.runs.vm.output && result.runs.vm.output === wasm ? "三個後端輸出一致" : "比較已更新");
   }));

@@ -39,10 +39,13 @@ def inspect(tree, tokens, view, file):
         plan = lower(tree)
         if view == "optimized":
             plan = fold(plan)
-        if view == "wat":
-            text = wat(plan)
-        elif view == "c":
-            text = emit_c(plan)
+        if view in ("wat","c"):
+            text = wat(plan) if view == "wat" else emit_c(plan)
+            prologue = 3 + plan.locals if view == "wat" else 4
+            for i,line in enumerate(text.splitlines()):
+                offset = i-prologue
+                span = plan.instructions[offset].span if 0 <= offset < len(plan.instructions) else None
+                rows.append({"text":line, "span":asdict(span) if span else None})
         else:
             def listing(heading, instructions):
                 rows.append({"text":heading, "span":None})

@@ -383,3 +383,88 @@ if (expanded) {
     });
   }
 }
+
+if ($("compile-view")) {
+  const heading = () => $("compiler-view").selectedOptions[0].textContent;
+  function button(label, action) {
+    const control = document.createElement("button");
+    control.type = "button";
+    control.textContent = label;
+    control.addEventListener("click", action);
+    return control;
+  }
+  $("compile-view").addEventListener("click", () => operation("explore", {view:$("compiler-view").value}, result => {
+    const panel = inspection(heading());
+    if (result.tree) {
+      const list = document.createElement("ul");
+      renderTree(list,[result.tree],{n:0});
+      panel.append(list);
+    } else if (result.rows.length) {
+      const lines = document.createElement("div");
+      lines.className = "artifact-lines";
+      for (const row of result.rows) {
+        const line = row.span ? button(row.text, () => select(row.span)) : document.createElement("span");
+        if (!row.span) line.textContent = row.text;
+        lines.append(line);
+      }
+      panel.append(lines);
+    } else {
+      const pre = document.createElement("pre");
+      pre.textContent = result.text || "沒有可列出的符號。";
+      panel.append(pre);
+    }
+    status("產物已更新");
+  }));
+  $("compare").addEventListener("click", () => operation("compare", {}, result => {
+    const panel = inspection("後端執行比較");
+    let wasm;
+    const render = (name, output) => {
+      const heading = document.createElement("h3"), data = document.createElement("pre");
+      heading.textContent = name;
+      data.textContent = output;
+      panel.append(heading,data);
+    };
+    const describe = r => r.ok ? r.output : r.diagnostic?.code + " " + r.diagnostic?.message;
+    render("參考直譯器",describe(result.runs.interpreter));
+    render("VM",describe(result.runs.vm));
+    if (result.wasm) {
+      const out = [];
+      const instance = new WebAssembly.Instance(new WebAssembly.Module(Uint8Array.from(result.wasm)),
+        {env:{print_i32:value => out.push(String(value))}});
+      instance.exports.run();
+      wasm = out.map(value => value+"\n").join("");
+    }
+    render("WebAssembly", wasm ?? (result.wasm_error?.code + " " + result.wasm_error?.message));
+    status(result.runs.interpreter.ok && result.runs.vm.ok && wasm !== undefined &&
+      result.runs.interpreter.output === result.runs.vm.output && result.runs.vm.output === wasm ? "三個後端輸出一致" : "比較已更新");
+  }));
+  $("replay").addEventListener("click", () => {
+    const line = Number($("breakline").value);
+    operation("replay", {breakpoints:line ? [line] : [],condition:$("condition").value,
+      inputs:$("stdin").value ? $("stdin").value.split("\n") : []}, result => {
+      const panel = inspection("來源時間軸");
+      const events = result.events;
+      let cursor = events.length - 1;
+      const content = document.createElement("pre");
+      const range = document.createElement("input");
+      range.type = "range"; range.min = 0; range.max = Math.max(0,cursor);
+      range.setAttribute("aria-label","回放位置");
+      const update = (jump = true) => {
+        range.value = cursor;
+        const e = events[cursor];
+        content.textContent = e ? "事件 " + e.event + " / " + result.total + " · 第 " + e.span.line + " 行\n" +
+          JSON.stringify({變數:e.variables,呼叫:e.stack.map(f => f.name),輸出次數:e.output_count},null,2) :
+          result.diagnostic?.message || "沒有事件。";
+        if (e && jump) select(e.span);
+      };
+      range.addEventListener("input", () => {cursor=Number(range.value);update(false);});
+      panel.append(button("上一步", () => {if (cursor>0) cursor--; update();}),
+        button("上一個斷點", () => {
+          const next=events.slice(0,cursor).findLastIndex(e=>e.breakpoint);
+          if (next>=0) {cursor=next;update();} else status("保留範圍內沒有更早的斷點");
+        }),range,content);
+      update(false);
+      status(result.diagnostic?.message || "回放已就緒");
+    });
+  });
+}

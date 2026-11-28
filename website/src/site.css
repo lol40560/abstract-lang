@@ -91,3 +91,9 @@ h1,h2,h3{line-height:1.22;margin:0 0 1rem;letter-spacing:-.035em;font-weight:750
 @media (max-width:850px){.shell{width:calc(100% - 44px)}.hero{gap:1.5rem;padding-block:3rem}.hero h1{font-size:clamp(1.9rem,4.7vw,3rem)}.lab-head{gap:.35rem}}
 @media (max-width:650px){.shell{width:calc(100% - 32px)}.top{min-height:3.8rem}.top nav{gap:.7rem;font-size:.78rem}.brand span{display:none}.hero{grid-template-columns:1fr;padding-block:2.8rem 2.1rem}.hero h1{font-size:clamp(1.9rem,8vw,3rem)}.hero p{margin:1rem 0}.hero-actions{gap:.75rem}.lab-head{padding-inline:.55rem}.quiet{font-size:0}.quiet select{font-size:.8rem;max-width:7rem}.lab button{font-size:.86rem}.dialect-strip,.link-grid,.docs{grid-template-columns:1fr}.dialect-strip{gap:.8rem}.dialect-strip>div{display:flex;gap:1rem;align-items:baseline}.docs{gap:2rem;padding-block:2rem}.docs aside{border-right:0;border-bottom:1px solid var(--line);padding:0 0 1rem}.docs aside nav ul{display:flex;gap:.15rem .75rem;flex-wrap:wrap}.footer{gap:.7rem}.file{font-size:.79rem}.cm-editor{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+.artifact-lines{display:grid;overflow-x:auto;align-items:start}
+.artifact-lines>*{display:block;text-align:left;white-space:pre;font-family:monospace;min-height:1.8rem}
+.lab .artifact-lines button{background:transparent;border:0}
+#explorer-tools input{width:min(10rem,100%)}
+@media(max-width:480px){.top nav{flex-wrap:wrap;justify-content:flex-end;gap:.3rem .65rem}}

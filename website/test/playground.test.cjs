@@ -73,3 +73,23 @@ test("轉換、AST、設定套件、工作執行緒停止與重啟、文件搜�
   await page.locator("#hits").getByRole("link").first().waitFor();
   await page.close();
 });
+
+test("編譯器實驗室在手機寬度比較真實後端、IR 與回放", {timeout:25_000}, async () => {
+  const page=await browser.newPage({viewport:{width:390,height:844}});
+  await page.goto(base+"/compiler/");
+  await page.locator(".cm-content").fill("給到 值 = 6 * 7。\n銳評 值。");
+  await page.getByRole("combobox",{name:"產物"}).selectOption("optimization");
+  await page.getByRole("button",{name:"檢視產物"}).click();
+  await page.getByRole("button",{name:"i32.const 42",exact:true}).waitFor();
+  assert.ok(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth));
+  await page.getByRole("button",{name:"i32.const 42",exact:true}).click();
+  await page.getByRole("button",{name:"比較執行"}).click();
+  await page.getByRole("status").filter({hasText:"三個後端輸出一致"}).waitFor();
+  assert.deepEqual(await page.locator("#inspection pre").allTextContents(),["42\n","42\n","42\n"]);
+  if (process.env.ABSTRACT_SITE_QA) await page.screenshot({path:process.env.ABSTRACT_SITE_QA+"/compiler03.png",fullPage:true});
+  await page.getByRole("button",{name:"記錄回放"}).click();
+  await page.getByRole("status").filter({hasText:"回放已就緒"}).waitFor();
+  await page.getByRole("button",{name:"上一步",exact:true}).click();
+  assert.match(await page.locator("#inspection pre").textContent(),/事件 1 \/ 2/);
+  await page.close();
+});

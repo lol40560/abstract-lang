@@ -7,6 +7,7 @@ from pathlib import Path
 import sys
 from urllib.parse import unquote, urlparse
 
+from . import __version__
 from .diagnostics import Diagnostic
 from .dialects import DEFAULT_SYNTAX, DEPRECATED, REGISTRY, keywords, project_syntax
 from .formatter import convert
@@ -270,7 +271,7 @@ class Server:
         if method == "initialize":
             folders = params.get("workspaceFolders") or [{"uri": params["rootUri"]}] if params.get("rootUri") else params.get("workspaceFolders") or []
             self.roots = [p.resolve() for f in folders if (p := path_from_uri(f["uri"]))]
-            return {"serverInfo":{"name":"抽象語言伺服器","version":"0.2.0"}, "capabilities":{
+            return {"serverInfo":{"name":"抽象語言伺服器","version":__version__}, "capabilities":{
                 "positionEncoding":"utf-16", "textDocumentSync":{"openClose":True,"change":1},
                 "completionProvider":{}, "hoverProvider":True, "definitionProvider":True, "referencesProvider":True,
                 "renameProvider":True, "documentSymbolProvider":True, "workspaceSymbolProvider":True,

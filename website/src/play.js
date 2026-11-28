@@ -58,6 +58,7 @@ function language(list) {
           return "string";
         }
         if (stream.match(/^[0-9]+(?:\.[0-9]+)?/)) return "number";
+        if (stream.match(/^[+*\/=%<>!-]/)) return "operator";
         const item = stream.match(word);
         if (item) return keywords.has(item[0]) ? "keyword" : "variableName";
         stream.next();
@@ -82,11 +83,12 @@ editor = new EditorView({
     EditorView.contentAttributes.of({ "aria-label": "抽象程式碼", spellcheck: "false" }),
     syntaxHighlighting(HighlightStyle.define([
       { tag: tags.keyword, color: "#aec7ff" }, { tag: tags.string, color: "#a9ccab" },
-      { tag: tags.number, color: "#e1b989" }, { tag: tags.comment, color: "#a0a3a7" },
+      { tag: tags.number, class: "abstract-number" }, { tag: tags.operator, class: "abstract-operator" }, { tag: tags.comment, color: "#a0a3a7" },
     ])),
     EditorView.updateListener.of(update => {
       if (update.docChanged) {
         profile.source = update.state.doc.toString();
+        $("example").value = sampleNames.find(name => sample.examples[name] === profile.source) || "";
         if (expanded && size(profile.source) <= 100_000) save(profile);
       }
     }),

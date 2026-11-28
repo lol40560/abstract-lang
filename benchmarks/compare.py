@@ -20,6 +20,7 @@ from abstract.parser import parse
 from abstract.semantics import analyze
 from abstract.transpile import transpile
 from abstract.wasm import compile_wasm
+from abstract.native import build as native_build
 
 FIB = (ROOT/"examples/費氏數列.抽").read_text(encoding="utf-8").replace("費氏（10）","費氏（16）")
 FACT = (ROOT/"examples/階乘.抽").read_text(encoding="utf-8").replace("階乘（5）","階乘（15）")
@@ -114,6 +115,22 @@ def main():
                         destination.write_text(result,encoding="utf-8")
                     commands[target]=([node,"-e",WASM_RUN,str(destination)] if target=="wasm" else
                                       [sys.executable if target=="python" else node,str(destination)])
+            if which("cc"):
+                for optimized in (False,True):
+                    label = "native-o2" if optimized else "native-o0"
+                    destination = tmp/label
+                    elapsed = []
+                    try:
+                        for _ in range(options.repeat):
+                            begun = perf_counter()
+                            native_build(tree,destination,optimize=optimized)
+                            elapsed.append((perf_counter()-begun)*1000)
+                    except Diagnostic as exc:
+                        if exc.code != "E4001":
+                            raise
+                        break
+                    builds[label] = round(median(elapsed),3)
+                    commands[label] = [str(destination)]
             report={}
             expected=None
             for backend,cmd in commands.items():

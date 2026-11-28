@@ -1,13 +1,14 @@
-"""產生可離線交付的 0.2.0 原始碼和網站 ZIP、雜湊清單。"""
+"""產生可離線交付的 0.3.0 原始碼和網站 ZIP、雜湊清單。"""
 
 from hashlib import sha256
 from pathlib import Path
 import shutil
 import sys
 import zipfile
+from repro_archives import normalize
 
 ROOT = Path(__file__).resolve().parents[1]
-VERSION = "0.2.0"
+VERSION = "0.3.0"
 EXCLUDED = {".git", ".venv", "node_modules", "dist", "build", "artifacts", "__pycache__", ".哈基包"}
 files = [ROOT / "dist" / f"abstract_lang-{VERSION}{ending}"
          for ending in ("-py3-none-any.whl", ".tar.gz")]
@@ -37,6 +38,8 @@ def create(output):
             if path.is_file() and not path.is_symlink():
                 archive.write(path, Path("抽象網站")/path.relative_to(website))
     names = [f"abstract-lang-{VERSION}-source.zip",f"abstract-lang-{VERSION}-website.zip",*(p.name for p in files)]
+    for name in names:
+        normalize(output/name)
     (output/"SHA256SUMS.txt").write_text("".join(
         sha256((output/name).read_bytes()).hexdigest()+"  "+name+"\n" for name in names),encoding="utf-8")
 

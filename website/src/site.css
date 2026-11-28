@@ -97,3 +97,6 @@ h1,h2,h3{line-height:1.22;margin:0 0 1rem;letter-spacing:-.035em;font-weight:750
 .lab .artifact-lines button{background:transparent;border:0}
 #explorer-tools input{width:min(10rem,100%)}
 @media(max-width:480px){.top nav{flex-wrap:wrap;justify-content:flex-end;gap:.3rem .65rem}}
+.cm-editor .abstract-number{color:#e1b989}
+.cm-editor .abstract-operator{color:#bad4ec}
+.compiler-page #editor{min-height:14rem}

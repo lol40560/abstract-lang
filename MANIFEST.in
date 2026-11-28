@@ -6,3 +6,6 @@ recursive-include tests *.py *.抽 *.abs *.json
 recursive-include benchmarks *.py *.json
 recursive-include packages *.抽 *.abs *.json *.md
 global-exclude *.py[cod]
+recursive-include bootstrap *.py *.抽 *.md
+recursive-include virtual-os *.抽 *.md
+include RELEASE-0.3.0.md

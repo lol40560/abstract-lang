@@ -2,7 +2,7 @@
   "name": "abstract-lab-defaults",
   "publisher": "abstract-lang",
   "displayName": "抽象實驗室預設值",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "engines": {"vscode": "^1.96.0"},
   "contributes": {
     "configurationDefaults": {

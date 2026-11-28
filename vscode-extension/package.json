@@ -3,7 +3,7 @@
   "publisher": "abstract-lang",
   "displayName": "抽象實驗室",
   "description": "抽象語言的編輯、執行、方言轉換與來源除錯工具",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "MIT",
   "engines": {
     "vscode": "^1.96.0"

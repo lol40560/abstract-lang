@@ -58,6 +58,25 @@ def request(payload):
             rt.run(source, file)
             result = {"output": "".join(out), "steps": rt.steps, "milliseconds": round((monotonic() - start) * 1000, 2),
                       "trace": getattr(rt, "history", trace.events if trace else [])}
+        elif action == "replay":
+            from .replay import record
+            condition = job.get("condition")
+            if condition and len(condition) > 500:
+                raise ValueError("斷點條件最多 500 個字元。")
+            result = record(source,file,syntax=config,inputs=job.get("inputs",[])[:100],
+                            breakpoints=job.get("breakpoints",[])[:20],condition=condition)
+        elif action == "compare":
+            result = {"runs": {backend: json.loads(request(json.dumps({
+                **job,"action":"run","backend":backend,"trace":False,"modules":{},"inputs":[]
+            }))) for backend in ("interpreter","vm")}}
+            try:
+                from .wasm import compile_wasm
+                binary,_ = compile_wasm(analyze(parse(source,file,config)[0]))
+                if len(binary) > 25000:
+                    raise ValueError("Wasm 產物超過瀏覽器比較額度。")
+                result["wasm"] = list(binary)
+            except Diagnostic as error:
+                result["wasm_error"] = error.record()
         elif action == "fmt":
             dialect = job.get("dialect")
             result = {"source": convert(source, dialect if dialect in DIALECTS else "抽象", file, source_syntax=config)}
@@ -68,7 +87,10 @@ def request(payload):
         else:
             tree, tokens, _ = parse(source, file, config)
             analyze(tree)
-            if action == "bytecode":
+            if action == "explore":
+                from .explore import inspect
+                result = inspect(tree,tokens,job.get("view"),file)
+            elif action == "bytecode":
                 from .bytecode import compile_tree, disassemble
                 code = compile_tree(tree)
                 result = {"code": code.record(), "disassembly": "\n".join(disassemble(code))}

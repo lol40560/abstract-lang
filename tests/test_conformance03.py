@@ -65,3 +65,12 @@ class Conformance(unittest.TestCase):
                              ("一直 包的 就 收。", "E2005"), ("銳評 2 ** 4097。", "E2007")):
             payload = json.loads(request(json.dumps({"action":"run","source":source})))
             self.assertEqual(payload["diagnostic"]["code"], code)
+
+    def test_golf_keeps_ast_in_classical_and_modern_dialects(self):
+        from abstract.generative import golf
+        from abstract.dialects import DEFAULT_SYNTAX
+        src = "要是 包的 就\n    銳評「字串內空白 保留」。\n\n收。\n"
+        for dialect in ("文言","抽象"):
+            tiny = golf(src,dialect,DEFAULT_SYNTAX)
+            self.assertLess(len(tiny),len(src))
+            self.assertEqual(parse(src)[0].tree(),parse(tiny)[0].tree())

@@ -28,3 +28,14 @@ def programs(seed, count):
         decl, out = rng.choice((("吾有", "曰"), ("給到", "銳評"), ("變數", "輸出")))
         label = f"驗證𠀀{i}"
         yield Sample(f"{decl} {label} = {left}。\n{out} {label} + {right}。\n", a+b)
+
+
+def golf(source, dialect, syntax):
+    """縮短換行與縮排，並用正規 AST 核對。"""
+    from .formatter import convert
+    from .parser import parse
+
+    formatted = convert(source,dialect,source_syntax=syntax)
+    tree = parse(formatted)[0].tree()
+    candidate = "\n".join(line.strip() for line in formatted.splitlines() if line.strip())
+    return candidate+"\n" if candidate and parse(candidate)[0].tree()==tree else formatted

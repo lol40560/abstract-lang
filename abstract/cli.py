@@ -22,6 +22,7 @@ COMMANDS = {
     "debug": "使用來源陳述式除錯器", "repl": "啟動互動式直譯器", "ast": "輸出帶有來源位置的語法樹",
     "compile": "編譯堆疊位元碼或實驗 Wasm", "disasm": "顯示位元碼及來源位置",
     "transpile": "轉譯至 Python 或 JavaScript", "test": "執行 .test.抽 或 .test.abs 驗牌檔",
+    "generate": "生成可重現的合法整數程式",
     "lsp": "啟動語言伺服器（標準輸入輸出）",
     "migrate": "遷移舊版抽象語法並預覽差異", "lint": "分析程式碼並列出問題位置",
     "rank": "顯示娛樂性靜態排名", "package": "操作哈基包", "help": "查看使用說明",
@@ -52,6 +53,10 @@ def configure():
     sub = parser.add_subparsers(dest="command", metavar="命令")
     for name, description in COMMANDS.items():
         command = sub.add_parser(name, help=description, description=description)
+        if name == "generate":
+            command.add_argument("--seed", type=int, default=303)
+            command.add_argument("--count", type=int, default=1)
+            continue
         if name == "lsp":
             continue
         if name in ("help", "package"):
@@ -98,6 +103,7 @@ def configure():
             command.add_argument("--diff", action="store_true", help="在寫回時也顯示差異")
         if name == "fmt":
             command.add_argument("--write", action="store_true", help="寫回檔案，可指定目錄批次轉換")
+            command.add_argument("--golf", action="store_true", help="移除多餘縮排與空行並檢查 AST")
         if name == "ast":
             command.add_argument("--tokens", action="store_true", help="同時顯示記號")
         if name in ("compile", "transpile"):
@@ -440,6 +446,13 @@ def main(argv=None):
             if not topic:
                 print("別名：" + "、".join(f"{alias}（{command}）" for alias, command in ALIASES.items()))
             return 0
+        if args.command == "generate":
+            from .generative import programs
+            if not 1 <= args.count <= 100:
+                raise ValueError("生成數量須介於 1 與 100。")
+            for case in programs(args.seed,args.count):
+                print(case.source,end="")
+            return 0
         if args.command == "lsp":
             from .lsp import serve
             return serve()
@@ -462,6 +475,8 @@ def main(argv=None):
         if args.command == "test":
             return test(args)
         if args.command == "fmt" and Path(args.file).is_dir():
+            if args.golf:
+                raise ValueError("Code Golf 只接受單一來源檔。")
             if not args.write:
                 raise ValueError("轉換整個專案時須加 --write。")
             root = Path(args.file)
@@ -513,7 +528,12 @@ def main(argv=None):
                     print("\n".join(item["reasons"]))
             return int(args.command == "lint" and bool(item["issues"]))
         if args.command == "fmt":
-            result = convert(source, args.dialect or "抽象", file, source_syntax=project_syntax(file, args.syntax))
+            config = project_syntax(file, args.syntax)
+            if args.golf:
+                from .generative import golf
+                result = golf(source,args.dialect or "抽象",config)
+            else:
+                result = convert(source, args.dialect or "抽象", file, source_syntax=config)
             if args.write:
                 if file == "-":
                     raise ValueError("從標準輸入讀取時無法寫回。")

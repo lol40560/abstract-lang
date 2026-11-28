@@ -74,3 +74,23 @@ class Conformance(unittest.TestCase):
             tiny = golf(src,dialect,DEFAULT_SYNTAX)
             self.assertLess(len(tiny),len(src))
             self.assertEqual(parse(src)[0].tree(),parse(tiny)[0].tree())
+
+    def test_obfuscation_preserves_lexical_bindings(self):
+        from abstract.dialects import DEFAULT_SYNTAX
+        from abstract.generative import obscure
+        source = "起手 外（外值）給到 內值 = 3。交卷 起手（）交卷 外值 + 內值。收。收。銳評 外（4）（）。"
+        modified = obscure(source,DEFAULT_SYNTAX)
+        self.assertNotIn("外值",modified)
+        self.assertNotIn("內值",modified)
+        for program in (source,modified):
+            out = []
+            Interpreter(output=out.append).run(program)
+            self.assertEqual(out,["7\n"])
+
+    def test_transpilers_preserve_float_modulo_zero_sign(self):
+        program = "銳評 -4.0 % 2.0。銳評 4.0 % -2.0。"
+        for target,exe in (("python",sys.executable),("javascript",shutil.which("node"))):
+            generated,_=transpile(analyze(parse(program)[0]),target)
+            result=subprocess.run([exe,"-"],input=generated,text=True,capture_output=True,timeout=10)
+            self.assertEqual(result.returncode,0,result.stderr)
+            self.assertEqual(result.stdout,"0.0\n-0.0\n")

@@ -22,6 +22,7 @@ COMMANDS = {
     "debug": "使用來源陳述式除錯器", "repl": "啟動互動式直譯器", "ast": "輸出帶有來源位置的語法樹",
     "compile": "編譯堆疊位元碼或實驗 Wasm", "disasm": "顯示位元碼及來源位置",
     "transpile": "轉譯至 Python 或 JavaScript", "test": "執行 .test.抽 或 .test.abs 驗牌檔",
+    "obfuscate": "重新命名同檔私有區域綁定",
     "generate": "生成可重現的合法整數程式",
     "lsp": "啟動語言伺服器（標準輸入輸出）",
     "migrate": "遷移舊版抽象語法並預覽差異", "lint": "分析程式碼並列出問題位置",
@@ -542,6 +543,14 @@ def main(argv=None):
                 reply({"ok": True, "source": result})
             elif not args.write:
                 print(result, end="")
+            return 0
+        if args.command == "obfuscate":
+            from .generative import obscure
+            output = obscure(source,project_syntax(file,args.syntax))
+            if args.json:
+                reply({"source":output})
+            else:
+                print(output,end="")
             return 0
         tree, tokens, _ = parse(source, file, project_syntax(file, args.syntax))
         analyze(tree)

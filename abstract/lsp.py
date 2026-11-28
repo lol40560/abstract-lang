@@ -22,7 +22,7 @@ LIMIT = 262_144
 
 def path_from_uri(uri):
     value = urlparse(uri)
-    if value.scheme == "file":
+    if value.scheme == "file" and value.netloc in ("", "localhost"):
         path = unquote(value.path)
         if sys.platform == "win32" and len(path) >= 3 and path[2] == ":":
             path = path[1:]

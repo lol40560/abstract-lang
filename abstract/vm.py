@@ -181,6 +181,13 @@ class VirtualMachine(Interpreter):
                 elif op == "ARRAY":
                     self.check_growth(list,arg,span)
                     stack.append(self.account(take(arg),span))
+                elif op == "COLLECTION_LIMIT":
+                    self.size_guard(arg, span)
+                elif op == "PAIR":
+                    value, key = stack.pop(), stack.pop()
+                    stack.append((key_value(key, span), (key, value)))
+                elif op == "BUILD_DICT":
+                    stack.append(self.account(dict(take(arg)), span))
                 elif op == "DICT":
                     raw = take(2*arg)
                     result_map = {key_value(key,span):(key,value) for key,value in zip(raw[::2],raw[1::2])}

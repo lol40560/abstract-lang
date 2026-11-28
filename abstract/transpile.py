@@ -97,7 +97,8 @@ function _bin(op,a,b) {
   if (op==="**" && (b>4096 || b< -4096)) throw Error("E2007");
   if (op==="**" && (a===0 || a===0n) && b<0) throw Error("E2003");
   if (op==="/" || typeof a!==typeof b || (op==="**" && b<0)) { a=Number(a); b=Number(b); }
-  const mod = () => { const r=a%b; return (r!==0 && r!==0n && (r<0)!==(b<0)) ? r+b : r; };
+  const mod = () => { const r=a%b; if (r===0) return b<0 ? -0 : 0;
+    return (r!==0n && (r<0)!==(b<0)) ? r+b : r; };
   return _finite(({"+":()=>a+b,"-":()=>a-b,"*":()=>a*b,"/":()=>a/b,"%":mod,"**":()=>a**b})[op]());
 }
 const _check = x => { if (!_bool(x)) throw Error("E2010"); };

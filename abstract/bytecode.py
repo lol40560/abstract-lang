@@ -210,10 +210,12 @@ class Compiler:
                 self.expression(item)
             self.emit("ARRAY", node, len(f[0]))
         elif kind == "dict":
+            self.emit("COLLECTION_LIMIT", node, len(f[0]))
             for key, value in f[0]:
                 self.expression(key)
                 self.expression(value)
-            self.emit("DICT", node, len(f[0]))
+                self.emit("PAIR", key)
+            self.emit("BUILD_DICT", node, len(f[0]))
         elif kind == "index":
             self.expression(f[0]); self.expression(f[1])
             self.emit("INDEX", node)
@@ -237,6 +239,7 @@ STACK = {
     "THROW": (1,0), "RETURN": (1,0), "JUMP": (0,0), "JFALSE": (1,0), "JTRUE": (1,0),
     "UNWIND": (0,0), "ENTER": (0,0), "LEAVE": (0,0), "HANDLER": (0,0), "CLEAR_HANDLER": (0,0),
     "BINARY": (2,1), "UNARY": (1,1), "MEMBER": (1,1), "INDEX": (2,1), "STRING": (1,1),
+    "PAIR": (2,1), "COLLECTION_LIMIT": (0,0),
     "DUP": (1,2), "POP": (1,0), "BOOL": (1,1), "HALT": (0,0),
 }
 
@@ -251,7 +254,7 @@ def verify(code):
         return target
     for item in instructions:
         op, arg = item.op, item.arg
-        if op not in STACK and op not in ("ARRAY", "DICT", "JOIN", "CALL", "PREPARE"):
+        if op not in STACK and op not in ("ARRAY", "DICT", "BUILD_DICT", "JOIN", "CALL", "PREPARE"):
             raise ValueError("位元碼指令無效。")
         if op in ("PUSH","FUNCTION"):
             if type(arg) is not int or not 0 <= arg < len(code.constants):
@@ -265,11 +268,21 @@ def verify(code):
                 raise ValueError("位元碼常值型別無效。")
         if op in ("JUMP","JFALSE","JTRUE","HANDLER"):
             jump(arg)
+        if op in ("DEF", "PREPARE", "UNWIND"):
+            count = {"DEF": 3, "PREPARE": 2, "UNWIND": 2}[op]
+            if not isinstance(arg, tuple) or len(arg) != count:
+                raise ValueError("位元碼操作數結構無效。")
+        if op == "DEF" and (type(arg[0]) is not int or type(arg[1]) is not bool):
+            raise ValueError("位元碼綁定操作數無效。")
+        if op == "PREPARE" and (not isinstance(arg[0], str) or type(arg[1]) is not bool):
+            raise ValueError("位元碼賦值操作數無效。")
+        if op == "ENTER" and (not isinstance(arg, tuple) or not all(isinstance(v, str) for v in arg)):
+            raise ValueError("位元碼作用域欄位無效。")
         if op == "UNWIND":
             jump(arg[0])
             if type(arg[1]) is not int or arg[1] < 0:
                 raise ValueError("位元碼作用域深度無效。")
-        if op in ("CALL","ARRAY","DICT","JOIN") and (type(arg) is not int or arg < 0):
+        if op in ("CALL","ARRAY","DICT","BUILD_DICT","JOIN","COLLECTION_LIMIT") and (type(arg) is not int or arg < 0):
             raise ValueError("位元碼操作數量無效。")
 
     visited, pending = {}, [(0,0,(len(code.locals),),())]
@@ -283,7 +296,7 @@ def verify(code):
         visited[pc] = height, scope, handlers
         op, arg, _ = (instructions[pc].op, instructions[pc].arg, instructions[pc].span)
         before, after = STACK.get(op, (0,0))
-        if op in ("ARRAY","DICT","JOIN","CALL"):
+        if op in ("ARRAY","DICT","BUILD_DICT","JOIN","CALL"):
             before, after = (arg*2 if op=="DICT" else arg+int(op=="CALL")), 1
         elif op == "PREPARE":
             after = int(arg[1])

@@ -1,0 +1,67 @@
+import json
+from pathlib import Path
+import random
+import shutil
+import subprocess
+import sys
+import unittest
+from tempfile import TemporaryDirectory
+
+from abstract.diagnostics import Diagnostic
+from abstract.generative import programs
+from abstract.lab import request
+from abstract.parser import parse
+from abstract.runtime import Interpreter
+from abstract.semantics import analyze
+from abstract.transpile import transpile
+from abstract.vm import VirtualMachine
+from abstract.wasm import compile_wasm
+
+
+class Conformance(unittest.TestCase):
+    def test_all_five_generated_common_subset(self):
+        node = shutil.which("node")
+        self.assertIsNotNone(node, "跨後端測試需要 Node")
+        cases = list(programs(303, 72))
+        code = "".join(case.source for case in cases)
+        expected = "".join(f"{case.value}\n" for case in cases)
+        for engine in (Interpreter, VirtualMachine):
+            out = []
+            engine(output=out.append).run(code)
+            self.assertEqual("".join(out), expected)
+        tree = analyze(parse(code)[0])
+        for target, executable in (("python", sys.executable), ("javascript", node)):
+            source, _ = transpile(tree, target)
+            proc = subprocess.run([executable, "-"], input=source, text=True, capture_output=True, timeout=10)
+            self.assertEqual(proc.returncode, 0, proc.stderr)
+            self.assertEqual(proc.stdout, expected)
+        wasm, _ = compile_wasm(tree)
+        with TemporaryDirectory() as tmp:
+            artifact = Path(tmp) / "program.wasm"
+            artifact.write_bytes(wasm)
+            proc = subprocess.run([node, "-e", 'new WebAssembly.Instance(new WebAssembly.Module(require("fs").readFileSync(process.argv[1])),{env:{print_i32:console.log}}).exports.run()', str(artifact)], capture_output=True, text=True, timeout=10)
+        self.assertEqual(proc.returncode, 0, proc.stderr)
+        self.assertEqual(proc.stdout, expected)
+
+    def test_vm_bad_key_does_not_evaluate_later_pairs(self):
+        src = '起手 報到（）銳評 7。交卷 1。收。銳評 {[]：1，報到（）：2}。'
+        for engine in (Interpreter, VirtualMachine):
+            out = []
+            with self.assertRaises(Diagnostic) as fault:
+                engine(output=out.append).run(src)
+            self.assertEqual(fault.exception.code, "E2002")
+            self.assertEqual(out, [])
+
+    def test_fuzz_rejects_with_diagnostics_and_limits_hold(self):
+        rng = random.Random(202603)
+        pieces = ("銳評", "給到", "𠀀", "要是", "收", "1", "。", "（", "）", "［", "］", "「", "」", "+", "，")
+        for _ in range(240):
+            source = " ".join(rng.choices(pieces, k=rng.randrange(1, 24)))
+            try:
+                analyze(parse(source)[0])
+            except Diagnostic as error:
+                self.assertGreaterEqual(error.span.line, 1)
+        for source, code in (("搖人 檔案。銳評 檔案::讀取（「任何」）。", "E3002"),
+                             ("一直 包的 就 收。", "E2005"), ("銳評 2 ** 4097。", "E2007")):
+            payload = json.loads(request(json.dumps({"action":"run","source":source})))
+            self.assertEqual(payload["diagnostic"]["code"], code)

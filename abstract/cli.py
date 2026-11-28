@@ -109,6 +109,9 @@ def configure():
         if name == "transpile":
             command.add_argument("--target", choices=("python","javascript"), required=True)
         if name == "debug":
+            command.add_argument("--replay", action="store_true", help="記錄可逆向檢視的隔離時間軸")
+            command.add_argument("--condition", help="回放斷點的唯讀條件")
+            command.add_argument("--reverse-continue", action="store_true", help="從回放結尾尋找上一個斷點")
             command.add_argument("--protocol", action="store_true", help="使用 JSON Lines 除錯通訊")
             command.add_argument("--break", dest="breaks", type=int, action="append", default=[], metavar="行")
     return parser, sub.choices
@@ -481,6 +484,13 @@ def main(argv=None):
         if args.command == "run":
             return run(args, source, file)
         if args.command == "debug":
+            if args.replay:
+                from .replay import record, previous
+                result = record(source,file,syntax=project_syntax(file,args.syntax),breakpoints=args.breaks,
+                                condition=args.condition)
+                result["cursor"] = previous(result["events"],len(result["events"]),args.reverse_continue)
+                reply(result)
+                return int(result["diagnostic"] is not None)
             return debug(args, source, file)
         if args.command in ("rank", "lint"):
             results = None

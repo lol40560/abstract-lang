@@ -23,7 +23,7 @@ class Tracer:
             self.sink(event)
 
 
-def watch(source, env, limits, syntax=None):
+def watch(source, env, limits, syntax=None, *, raw=False):
     from .runtime import Interpreter, Limits
     lexer = Lexer(source, "<監看>", syntax) if syntax else Lexer(source, "<監看>")
     parser = Parser(tuple(lexer.scan()))
@@ -41,7 +41,8 @@ def watch(source, env, limits, syntax=None):
     visit(expression)
     rt = Interpreter(limits=Limits(steps=500, timeout=0.15, memory=262_144,
                                   collection=min(limits.collection, 2000)), clock=False)
-    return display(rt.expression(expression, env), width=12, text_limit=500)
+    value = rt.expression(expression, env)
+    return value if raw else display(value, width=12, text_limit=500)
 
 
 class Debugger:

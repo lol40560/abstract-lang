@@ -22,6 +22,9 @@ bundle = {
     "examples": {path.name: path.read_text(encoding="utf-8") for path in sorted((root / "examples").glob("*.抽"))
                  if ".test." not in path.name},
 }
+os_example = root / "virtual-os" / "shell.抽"
+if os_example.is_file():
+    bundle["examples"]["抽象 OS.抽"] = os_example.read_text(encoding="utf-8")
 for name in ("LANGUAGE_SPEC.md", "ARCHITECTURE.md", "SECURITY.md"):
     path = root / name
     if path.is_file():

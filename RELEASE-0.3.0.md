@@ -22,3 +22,7 @@ Stage 1 為真正用抽象編寫的整數子集編譯器。Stage 2 自編譯目�
 - GitHub Release 可使用手動建置工作流程的產物與 SHA256SUMS。PyPI 可使用已建好的 wheel 與 sdist，由具發行權限的維護者上傳。
 
 [實測報告](docs/效能.md) · [後端支援範圍](docs/後端.md)
+
+## 驗證結果
+
+48 項 Python 測試在 3.11、3.12、3.13 通過。另有 20 個 Stage 1 重現樣本、3 項站點測試、3 項 Worker 測試及 1 項 Docker OpenVSCode 端對端測試。原生效能依實際執行的基準分別記錄 O0 與 O2，並將程序啟動計入壁鐘時間。

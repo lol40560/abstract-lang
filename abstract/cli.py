@@ -104,7 +104,8 @@ def configure():
             command.add_argument("-o", "--output", type=Path, metavar="檔案", help="指定輸出檔")
             command.add_argument("--source-map", type=Path, metavar="檔案", help="另存來源對映")
         if name == "compile":
-            command.add_argument("--target", choices=("vm","ast","wasm"), default="vm")
+            command.add_argument("--target", choices=("vm","ast","wasm","native","assembly"), default="vm")
+            command.add_argument("--optimize", action="store_true", help="原生後端啟用常數折疊及 C 編譯器最佳化")
         if name == "transpile":
             command.add_argument("--target", choices=("python","javascript"), required=True)
         if name == "debug":
@@ -526,7 +527,18 @@ def main(argv=None):
             else:
                 print(result, end="")
         elif args.command in ("compile","disasm") and getattr(args,"target","vm") != "ast":
-            if getattr(args,"target",None) == "wasm":
+            if getattr(args,"target",None) in ("native","assembly"):
+                from .native import build
+                if args.output is None:
+                    raise ValueError("原生後端需要以 -o 指定輸出。")
+                if file != "-" and args.output.resolve() == Path(file).resolve():
+                    raise ValueError("原生輸出不可覆蓋來源檔。")
+                plan = build(tree,args.output,optimize=args.optimize,assembly=args.target=="assembly")
+                if args.source_map:
+                    reply(plan.record(),args.source_map)
+                if args.json:
+                    reply({"file":str(args.output),"bytes":args.output.stat().st_size})
+            elif getattr(args,"target",None) == "wasm":
                 from .wasm import compile_wasm
                 binary, mapping = compile_wasm(tree)
                 output = args.output or (Path(file).with_suffix(".wasm") if file != "-" else None)

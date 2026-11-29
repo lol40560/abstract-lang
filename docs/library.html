@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>標準函式庫｜抽象</title>
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" type="image/svg+xml" href="../seal.svg">
+<script defer src="../language.js"></script><link rel="stylesheet" href="../exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="../" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="../docs/start.html">快速開始</a>
+      <a href="../docs/" aria-current="page">文件</a>
+      <a href="../playground/">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main class="shell docs" id="main">
+  <button class="button mobile-doc-menu" type="button" aria-controls="docs-drawer" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文件目錄</button>
+  <div class="sidebar-slot">
+    <aside class="docs-sidebar" aria-label="文件目錄">
+      <div class="search">
+        <label for="search">搜尋文件</label>
+        <div class="search-field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="找語法、模組或指令"></div>
+        <ul id="hits" aria-live="polite"></ul>
+      </div>
+      <nav aria-label="文件章節">
+        <a class="docs-index-link" href="./">文件總覽</a>
+        
+        <div class="nav-group"><h2>入門</h2>
+          <ul>
+            <li><a href="./start.html">快速開始</a></li>
+            <li><a href="./install.html">安裝指南</a></li>
+            <li><a href="./examples.html">程式範例</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>語言</h2>
+          <ul>
+            <li><a href="./syntax.html">語法參考與方言比較</a></li>
+            <li><a href="./spec.html">語言規格</a></li>
+            <li><a href="./library.html" aria-current="page">標準函式庫</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>工具</h2>
+          <ul>
+            <li><a href="./packages.html">套件</a></li>
+            <li><a href="./tools.html">開發工具</a></li>
+            <li><a href="./migrate.html">0.1 遷移指南</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>參考</h2>
+          <ul>
+            <li><a href="./backends.html">執行後端</a></li>
+            <li><a href="./benchmarks.html">效能測試</a></li>
+            <li><a href="./contribute.html">貢獻指南</a></li>
+            <li><a href="./changelog.html">版本更新</a></li>
+            <li><a href="./architecture.html">執行架構</a></li>
+            <li><a href="./security.html">安全模型</a></li>
+          </ul>
+        </div>
+      
+      </nav>
+    </aside>
+  </div>
+  <dialog id="docs-drawer" class="docs-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header"><strong id="drawer-title">文件目錄</strong><button class="icon-button drawer-close" type="button" aria-label="關閉文件目錄"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  </dialog>
+  <aside class="toc-slot" aria-label="本頁目錄"><details class="page-toc" open><summary>本頁目錄 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></summary><nav aria-label="本頁章節"><ul><li class="toc-level-2"><a href="#段落-2">全域</a></li><li class="toc-level-2"><a href="#段落-3">算數</a></li><li class="toc-level-2"><a href="#段落-4">文字</a></li><li class="toc-level-2"><a href="#段落-5">資料</a></li><li class="toc-level-2"><a href="#段落-6">時間</a></li><li class="toc-level-2"><a href="#段落-7">隨機</a></li><li class="toc-level-2"><a href="#段落-8">檔案</a></li><li class="toc-level-2"><a href="#段落-9">網路</a></li><li class="toc-level-2"><a href="#段落-10">抽象</a></li><li class="toc-level-2"><a href="#段落-11">新增的實用模組</a></li></ul></nav></details></aside>
+  <article class="doc-article">
+<h1 id="段落-1">標準函式庫</h1>
+<p>使用「匯入」載入模組，再以 模組::成員 取得函式或常值。</p>
+<h2 id="段落-2">全域</h2>
+<p>長度(集合或字串)、字串化(值)、轉整數(數值或十進位字串)、型別(值)。浮點轉整數朝零截斷。</p>
+<h2 id="段落-3">算數</h2>
+<p>絕對值、平方根、正弦、餘弦、正切、對數、向下取整、向上取整皆取一個數。三角函式是弧度，對數是自然對數。四捨五入(值，小數位=0) 遇到一半時遠離零，最小及最大接受一個或多個數。圓周率與自然常數是浮點常值。</p>
+<h2 id="段落-4">文字</h2>
+<p>長度(文字) 以碼點計。分割(文字，非空分隔符)、接合(分隔符，字串集合)、替換(文字，舊，新)、搜尋(文字，項目，找不到時為 -1)、格式(模板，依序替換每個 {})、轉換(值)。</p>
+<h2 id="段落-5">資料</h2>
+<p>排序(數值或字串序列) 回傳陣列；映射(集合，函式)、篩選(集合，回傳布林的函式)、歸約(集合，二元函式，初值) 都採迭代順序。搜尋(集合，值) 找不到回傳 -1。去重(純量集合) 保持初次出現的順序。追加(陣列，值) 及加入集合(集合，值) 修改並回傳容器；移除末項(陣列) 修改容器並回傳移除值。值(字典) 依插入順序回傳陣列。</p>
+<h2 id="段落-6">時間</h2>
+<p>現在() 回傳 UTC ISO 字串；時間戳() 回傳 UNIX 秒；單調時間() 可配合時長(開始，結束) 測量間隔。轉日期(時間戳) 回傳 UTC ISO 字串；格式(ISO，樣式) 使用宿主 strftime 格式，文字月份與少數格式依宿主。時間相關的實時功能在瀏覽器和隔離模式停用。</p>
+<h2 id="段落-7">隨機</h2>
+<p>種子(整數) 設定本次執行的取樣器，預設種子 0。整數(下限，上限) 包含兩端；選擇(非空集合) 取一項；洗牌(集合) 回傳新陣列。重現性以相容的參考執行環境為準。</p>
+<h2 id="段落-8">檔案</h2>
+<p>讀取(相對路徑) 和寫入(相對路徑，文字) 以 UTF-8 處理。列目錄(相對路徑) 回傳排序後的項目名稱。需先指定 --allow-file。接路徑(各段) 只做字串路徑組合，無需檔案權限。</p>
+<h2 id="段落-9">網路</h2>
+<p>請求(網址，方法=&quot;GET&quot;，內文=空值) 需要 --allow-net；方法可用 GET、POST、HEAD。結果以 UTF-8 解碼。編碼(可表示的值) 回傳 JSON 字串，字典要求字串鍵；解碼(字串) 產生抽象的純量或容器。網址編碼、網址解碼、拆網址皆各取一個字串，無需 HTTP 權限。</p>
+<h2 id="段落-10">抽象</h2>
+<p>排名(分數) 以 90／75／60／40 作為各級門檻，輸出夯、頂級、人上人、NPC、拉完了之一。語錄() 使用同一個可設定種子的取樣器。生成(主題) 產生主題短句。診斷風格(名稱) 切換目前執行的正經、文言、抽象或紅溫風格。</p>
+<h2 id="段落-11">新增的實用模組</h2>
+<div class="table-scroll" role="region" tabindex="0" aria-label="表格"><table>
+<thead>
+<tr>
+<th>模組</th>
+<th>成員</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>JSON</td>
+<td>解析、編碼。保留原有網路模組的同類功能</td>
+</tr>
+<tr>
+<td>URL</td>
+<td>解析、編碼、解碼。純字串處理</td>
+</tr>
+<tr>
+<td>編碼</td>
+<td>Base64、解Base64、SHA256。UTF-8 字串與標準表示</td>
+</tr>
+<tr>
+<td>統計</td>
+<td>平均、中位數、加總、母體變異數。至少需要一筆數值</td>
+</tr>
+<tr>
+<td>矩陣</td>
+<td>轉置、相乘。使用矩形二維數值陣列</td>
+</tr>
+<tr>
+<td>CSV</td>
+<td>解析。把逗號分隔文字變成二維字串陣列</td>
+</tr>
+<tr>
+<td>路徑</td>
+<td>組合。使用 POSIX 文字規則</td>
+</tr>
+<tr>
+<td>測試</td>
+<td>相同。以語言自身相等語意判定，失敗為 E2010</td>
+</tr>
+</tbody>
+</table></div>
+<p>「抽象::詞彙」會依分類回傳詞庫。分類可用「成功與評價」「失敗與異常」「程式碼品質」「執行狀態」。</p>
+    <nav class="doc-pager" aria-label="上一篇與下一篇"><a href="./spec.html" rel="prev" class="previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span><span>上一篇</span><strong>語言規格</strong></span></a><a href="./packages.html" rel="next" class="next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span><span>下一篇</span><strong>套件</strong></span></a></nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="../docs/changelog.html">0.2.0</a>
+      <a href="../docs/security.html">安全模型</a>
+      <a href="../LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../docs.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

@@ -1,0 +1,122 @@
+@font-face {
+  font-family: "Noto Serif TC";
+  src: url("./fonts/noto-serif-tc.woff2") format("woff2");
+  font-weight: 600 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans TC";
+  src: url("./fonts/noto-sans-tc.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("./fonts/jetbrains-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Noto Sans Mono TC";
+  src: url("./fonts/noto-sans-mono-tc.woff2") format("woff2");
+  size-adjust: 120%;
+  ascent-override: 88%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "System Han Mono";
+  src: local("PingFang TC Regular"), local("Microsoft JhengHei"), local("Noto Sans CJK TC");
+  size-adjust: 120%;
+  ascent-override: 88%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+  unicode-range: U+2E80-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-323AF;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #faf8f3;
+  --surface: #fefcf8;
+  --paper-soft: #f1ede4;
+  --ink: #1a1a1a;
+  --muted: #5e574e;
+  --line: #ded7cb;
+  --control-line: #918577;
+  --accent: #c8372d;
+  --accent-hover: #a8261e;
+  --accent-on: #fffaf3;
+  --link: #a72d25;
+  --accent-wash: #f5e6dd;
+  --focus: #a72d25;
+  --selection: #eed4c7;
+  --scrim: rgb(16 15 14 / 53%);
+  --studio: #14161b;
+  --studio-bar: #1c1e24;
+  --studio-raised: #25272f;
+  --studio-line: #393c45;
+  --studio-control: #757986;
+  --studio-active: #23242b;
+  --studio-ink: #eee9df;
+  --studio-muted: #b8b4ae;
+  --studio-focus: #f18c7a;
+  --studio-selection: #39455e;
+  --studio-accent: #f39a87;
+  --studio-success: #acd2ae;
+  --studio-error: #ffb2a1;
+  --studio-error-wash: #382723;
+  --studio-running: #edcb91;
+  --syntax-keyword: #e7b199;
+  --syntax-string: #b2c6a1;
+  --syntax-number: #e6c581;
+  --syntax-stop: #a9bde0;
+  --syntax-comment: #a5a7b2;
+  --font-body: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+  --font-heading: "Noto Serif TC", "Songti TC", "PMingLiU", serif;
+  --font-code: "JetBrains Mono", "Noto Sans Mono TC", "System Han Mono", "Sarasa Mono TC", "MingLiU", "PingFang TC", monospace;
+  --step-1: 8px;
+  --step-2: 16px;
+  --step-3: 24px;
+  --step-4: 32px;
+  --step-5: 40px;
+  --step-6: 48px;
+  --step-8: 64px;
+  --step-10: 80px;
+  --radius-control: 6px;
+  --radius-card: 12px;
+  --shell: 1120px;
+  --gutter: clamp(16px, 4vw, 48px);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #181817;
+  --surface: #1f1f1e;
+  --paper-soft: #282622;
+  --ink: #f4eee3;
+  --muted: #c0b8ab;
+  --line: #403b34;
+  --control-line: #8f8476;
+  --link: #f49683;
+  --accent-wash: #38241f;
+  --focus: #f49683;
+  --selection: #59352b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    color-scheme: dark;
+    --paper: #181817;
+    --surface: #1f1f1e;
+    --paper-soft: #282622;
+    --ink: #f4eee3;
+    --muted: #c0b8ab;
+    --line: #403b34;
+    --control-line: #8f8476;
+    --link: #f49683;
+    --accent-wash: #38241f;
+    --focus: #f49683;
+    --selection: #59352b;
+  }
+}

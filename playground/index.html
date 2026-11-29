@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>Playground｜抽象</title>
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" type="image/svg+xml" href="../seal.svg">
+<script defer src="../language.js"></script><link rel="stylesheet" href="../exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="../" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="../docs/start.html">快速開始</a>
+      <a href="../docs/">文件</a>
+      <a href="../playground/" aria-current="page">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main id="main" class="shell playpage">
+  <div class="page-intro"><h1>Playground</h1><p>修改程式後按「執行」。程式留在這個瀏覽器。</p></div>
+  <section class="lab play-lab" aria-label="程式編輯與執行" data-lab data-expanded="true" data-state="idle" data-result-view="output">
+    <div class="play-toolbar">
+      <div class="run-actions"><button id="run" class="button primary" type="button" aria-keyshortcuts="Control+Enter Meta+Enter"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 12 8-12 8V4Z" fill="currentColor" stroke="none"/></svg>執行</button>
+      <button id="stop" class="button" type="button" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none"/></svg>停止</button><kbd class="shortcut" aria-hidden="true"><span>Ctrl</span> + Enter</kbd></div>
+      <div class="tool-actions">
+        <label class="tool-select"><span>範例</span><select id="example" aria-label="範例"></select></label>
+        <label class="tool-select"><span>轉換方言</span><select id="dialect"><option value="">請選擇</option><option>抽象</option><option>白話</option><option>文言</option><option>抽象 1.0</option><option>實驗</option></select></label>
+        <details class="more-menu">
+          <summary class="button"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1" fill="currentColor"/><circle cx="12" cy="12" r="1" fill="currentColor"/><circle cx="19" cy="12" r="1" fill="currentColor"/></svg>更多</summary>
+          <div class="more-actions">
+            <button id="share" type="button">複製分享連結</button>
+            <button id="import-button" type="button">匯入</button>
+            <input type="file" id="import" accept=".抽,.abs,.txt" hidden>
+            <button id="export" type="button">匯出</button>
+          </div>
+        </details>
+      </div>
+    </div>
+    <div class="workspace">
+      <section class="editor-pane" aria-labelledby="editor-title">
+        <div class="editor-head"><span class="file" id="editor-title"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg>程式.抽</span></div>
+        <div id="editor" class="editor-host"></div>
+      </section>
+      <div id="pane-divider" role="separator" tabindex="0" aria-label="調整編輯器寬度" aria-controls="editor" aria-orientation="vertical" aria-valuemin="32" aria-valuemax="72" aria-valuenow="53"></div>
+      <section class="result play-result" aria-label="執行結果">
+        
+      <div class="view-controls" role="group" aria-label="結果檢視">
+        <button type="button" data-view="output" aria-pressed="true">輸出</button>
+        <button type="button" id="ast" data-view="ast" aria-pressed="false">語法樹</button>
+        <button type="button" id="bytecode" data-view="bytecode" aria-pressed="false">位元碼</button>
+        <button type="button" id="rank" data-view="rank" aria-pressed="false">程式碼評級</button>
+      </div>
+        <div class="result-head"><strong id="view-title">輸出</strong><span id="status" role="status">尚未執行</span></div>
+        <div class="exam-stamp" aria-hidden="true">及格</div><div class="pane-scroll">
+          <div class="output-content">
+          <pre id="result" tabindex="0" aria-label="執行輸出"></pre>
+          <p class="result-empty">尚未交卷。</p>
+          <p class="result-progress" aria-hidden="true">閱卷中…</p>
+        </div>
+          <div id="inspection" class="inspection" hidden></div>
+        </div>
+      </section>
+    </div>
+    <details class="settings"><summary>執行與方言設定</summary><div class="settings-fields"><label>程式輸入，每行一筆<textarea id="stdin" rows="2"></textarea></label><label>執行後端<select id="backend"><option value="interpreter">參考直譯器</option><option value="vm">位元碼 VM</option></select></label><label>語法版本<select id="syntax"><option value="auto">混合相容</option><option value="0.2">0.2 嚴格</option><option value="0.1">0.1 相容</option></select></label><label>別名套件 JSON 陣列<textarea id="packs" rows="4">[]</textarea></label><div class="settings-actions"><button class="button" id="apply" type="button">套用設定</button><button class="button" id="export-packs" type="button">匯出方言套件</button></div></div></details>
+  </section>
+  <p class="play-security"><a href="../docs/security.html">瀏覽器安全與執行限制</a></p>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="../docs/changelog.html">0.2.0</a>
+      <a href="../docs/security.html">安全模型</a>
+      <a href="../LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../play.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

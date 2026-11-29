@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>快速開始｜抽象</title>
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" type="image/svg+xml" href="../seal.svg">
+<script defer src="../language.js"></script><link rel="stylesheet" href="../exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="../" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="../docs/start.html" aria-current="page">快速開始</a>
+      <a href="../docs/">文件</a>
+      <a href="../playground/">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main class="shell docs" id="main">
+  <button class="button mobile-doc-menu" type="button" aria-controls="docs-drawer" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文件目錄</button>
+  <div class="sidebar-slot">
+    <aside class="docs-sidebar" aria-label="文件目錄">
+      <div class="search">
+        <label for="search">搜尋文件</label>
+        <div class="search-field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="找語法、模組或指令"></div>
+        <ul id="hits" aria-live="polite"></ul>
+      </div>
+      <nav aria-label="文件章節">
+        <a class="docs-index-link" href="./">文件總覽</a>
+        
+        <div class="nav-group"><h2>入門</h2>
+          <ul>
+            <li><a href="./start.html" aria-current="page">快速開始</a></li>
+            <li><a href="./install.html">安裝指南</a></li>
+            <li><a href="./examples.html">程式範例</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>語言</h2>
+          <ul>
+            <li><a href="./syntax.html">語法參考與方言比較</a></li>
+            <li><a href="./spec.html">語言規格</a></li>
+            <li><a href="./library.html">標準函式庫</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>工具</h2>
+          <ul>
+            <li><a href="./packages.html">套件</a></li>
+            <li><a href="./tools.html">開發工具</a></li>
+            <li><a href="./migrate.html">0.1 遷移指南</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>參考</h2>
+          <ul>
+            <li><a href="./backends.html">執行後端</a></li>
+            <li><a href="./benchmarks.html">效能測試</a></li>
+            <li><a href="./contribute.html">貢獻指南</a></li>
+            <li><a href="./changelog.html">版本更新</a></li>
+            <li><a href="./architecture.html">執行架構</a></li>
+            <li><a href="./security.html">安全模型</a></li>
+          </ul>
+        </div>
+      
+      </nav>
+    </aside>
+  </div>
+  <dialog id="docs-drawer" class="docs-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header"><strong id="drawer-title">文件目錄</strong><button class="icon-button drawer-close" type="button" aria-label="關閉文件目錄"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  </dialog>
+  <aside class="toc-slot" aria-label="本頁目錄"><details class="page-toc" open><summary>本頁目錄 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></summary><nav aria-label="本頁章節"><ul><li class="toc-level-2"><a href="#段落-2">開整</a></li><li class="toc-level-2"><a href="#段落-3">寫一個函式</a></li><li class="toc-level-2"><a href="#段落-4">做個可變的值</a></li><li class="toc-level-2"><a href="#段落-5">處理錯誤</a></li></ul></nav></details></aside>
+  <article class="doc-article">
+<h1 id="段落-1">快速入門</h1>
+<ol class="quick-steps"><li><h2 id="段落-2">開整</h2>
+<p>先安裝 Python 3.11+，用 <code>python3 -m pip install .</code> 安裝。執行 <code>abstract run examples/你好世界.抽</code>，可看到「你好，世界」。也可開啟 <code>abstract repl</code> 並輸入檔案中的那一行。每段陳述式用「。」收尾。</p>
+<div class="doc-code"><div class="code-head"><span>Shell</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="Shell" data-language="Shell"><code>python3 -m pip install .
+abstract run examples/你好世界.抽
+abstract repl</code></pre></div><figure class="walkthrough">
+  <figcaption>examples/你好世界.抽</figcaption>
+  <div class="doc-code"><div class="code-head"><span>抽象</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="抽象" data-language="抽象"><code><span class="syntax-keyword">銳評</span><span class="syntax-string">「你好，世界」</span><span class="syntax-stop">。</span></code></pre></div>
+  <div class="doc-code"><div class="code-head"><span>預期輸出</span><button class="copy-code" type="button" aria-label="複製預期輸出">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="預期輸出" data-language="預期輸出"><code>你好，世界</code></pre></div>
+  <a class="button example-link" href="../playground/?example=你好世界">在 Playground 開啟此範例 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</figure></li><li><h2 id="段落-3">寫一個函式</h2>
+<p>開啟 <code>examples/階乘.抽</code>。它在數小於等於 1 時直接傳回 1，其餘把該數與前一項的階乘相乘。執行後輸出 120。將同一份檔案交給 <code>abstract fmt examples/階乘.抽 --dialect 文言</code>，便可以閱讀相同演算法的文言版本。</p>
+<div class="doc-code"><div class="code-head"><span>Shell</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="Shell" data-language="Shell"><code>abstract run examples/階乘.抽
+abstract fmt examples/階乘.抽 --dialect 文言</code></pre></div><figure class="walkthrough">
+  <figcaption>examples/階乘.抽</figcaption>
+  <div class="doc-code"><div class="code-head"><span>抽象</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="抽象" data-language="抽象"><code><span class="code-line-number" aria-hidden="true">1</span><span class="syntax-keyword">術</span> 階乘（數）
+<span class="code-line-number" aria-hidden="true">2</span>    <span class="syntax-keyword">若</span> 數 &lt;= <span class="syntax-number">1</span> <span class="syntax-keyword">則</span>
+<span class="code-line-number" aria-hidden="true">3</span>        <span class="syntax-keyword">歸</span> <span class="syntax-number">1</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">4</span>    <span class="syntax-keyword">終</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">5</span>    <span class="syntax-keyword">交卷</span> 數 * 階乘（數 - <span class="syntax-number">1</span>）<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">6</span><span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">7</span><span class="syntax-keyword">給到</span> 答案 = 階乘（<span class="syntax-number">5</span>）<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">8</span><span class="syntax-keyword">銳評</span> 答案<span class="syntax-stop">。</span></code></pre></div>
+  <div class="doc-code"><div class="code-head"><span>預期輸出</span><button class="copy-code" type="button" aria-label="複製預期輸出">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="預期輸出" data-language="預期輸出"><code>120</code></pre></div>
+  <a class="button example-link" href="../playground/?example=階乘">在 Playground 開啟此範例 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</figure></li><li><h2 id="段落-4">做個可變的值</h2>
+<p>泡沫排序範例展示陣列索引、反覆交換及從 0 起算的索引。<code>examples/文字詞頻.抽</code> 展示字典更新，<code>examples/紅溫值計算器.抽</code> 則用結構把名稱和連敗次數放在一起。</p>
+<div class="doc-code"><div class="code-head"><span>Shell</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="Shell" data-language="Shell"><code>abstract run examples/泡沫排序.抽
+abstract run examples/文字詞頻.抽
+abstract run examples/紅溫值計算器.抽</code></pre></div>
+<figure class="walkthrough">
+  <figcaption>examples/泡沫排序.抽</figcaption>
+  <div class="doc-code"><div class="code-head"><span>抽象</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="抽象" data-language="抽象"><code><span class="code-line-number" aria-hidden="true">1</span><span class="syntax-keyword">給到</span> 數列 = [<span class="syntax-number">8</span>，<span class="syntax-number">3</span>，<span class="syntax-number">5</span>，<span class="syntax-number">2</span>，<span class="syntax-number">5</span>，<span class="syntax-number">0</span>]<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">2</span><span class="syntax-keyword">逐個</span> 外 <span class="syntax-keyword">於</span> <span class="syntax-number">1</span>..（長度（數列） - <span class="syntax-number">1</span>） <span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">3</span>    <span class="syntax-keyword">逐個</span> 內 <span class="syntax-keyword">於</span> <span class="syntax-number">0</span>..（長度（數列） - 外 - <span class="syntax-number">1</span>） <span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">4</span>        <span class="syntax-keyword">要是</span> 數列[內] &gt; 數列[內 + <span class="syntax-number">1</span>] <span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">5</span>            <span class="syntax-keyword">給到</span> 暫存 = 數列[內]<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">6</span>            數列[內] = 數列[內 + <span class="syntax-number">1</span>]<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">7</span>            數列[內 + <span class="syntax-number">1</span>] = 暫存<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">8</span>        <span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">9</span>    <span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">10</span><span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">11</span><span class="syntax-keyword">銳評</span> 數列<span class="syntax-stop">。</span></code></pre></div>
+  <div class="doc-code"><div class="code-head"><span>預期輸出</span><button class="copy-code" type="button" aria-label="複製預期輸出">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="預期輸出" data-language="預期輸出"><code>[0, 2, 3, 5, 5, 8]</code></pre></div>
+  <a class="button example-link" href="../playground/?example=泡沫排序">在 Playground 開啟此範例 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</figure><figure class="walkthrough">
+  <figcaption>examples/文字詞頻.抽</figcaption>
+  <div class="doc-code"><div class="code-head"><span>抽象</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="抽象" data-language="抽象"><code><span class="code-line-number" aria-hidden="true">1</span><span class="syntax-keyword">搖人</span> 文字<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">2</span><span class="syntax-keyword">搖人</span> 資料<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">3</span><span class="syntax-keyword">給到</span> 詞 = 文字::分割（<span class="syntax-string">「沉澱 紅溫 沉澱 開香檳 紅溫 沉澱」</span>，<span class="syntax-string">「 」</span>）<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">4</span><span class="syntax-keyword">給到</span> 詞頻 = {}<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">5</span><span class="syntax-keyword">逐個</span> 字串值 <span class="syntax-keyword">於</span> 詞 <span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">6</span>    <span class="syntax-keyword">要是</span> 資料::搜尋（詞頻，字串值） == -<span class="syntax-number">1</span> <span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">7</span>        詞頻[字串值] = <span class="syntax-number">0</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">8</span>    <span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">9</span>    詞頻[字串值] += <span class="syntax-number">1</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">10</span><span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">11</span><span class="syntax-keyword">銳評</span> 詞頻<span class="syntax-stop">。</span></code></pre></div>
+  <div class="doc-code"><div class="code-head"><span>預期輸出</span><button class="copy-code" type="button" aria-label="複製預期輸出">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="預期輸出" data-language="預期輸出"><code>{&#x27;沉澱&#x27;: 3, &#x27;紅溫&#x27;: 2, &#x27;開香檳&#x27;: 1}</code></pre></div>
+  <a class="button example-link" href="../playground/?example=文字詞頻">在 Playground 開啟此範例 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</figure><figure class="walkthrough">
+  <figcaption>examples/紅溫值計算器.抽</figcaption>
+  <div class="doc-code"><div class="code-head"><span>抽象</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="抽象" data-language="抽象"><code><span class="code-line-number" aria-hidden="true">1</span><span class="syntax-keyword">結構</span> 選手（名稱：字串，連敗：整數 = <span class="syntax-number">0</span>）<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">2</span><span class="syntax-keyword">給到</span> 牌手 = 選手（<span class="syntax-string">「小張」</span>，<span class="syntax-number">3</span>）<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">3</span><span class="syntax-keyword">給到</span> 指數 = 牌手::連敗 * <span class="syntax-number">20</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">4</span><span class="syntax-keyword">要是</span> 指數 &gt;= <span class="syntax-number">80</span> <span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">5</span>    <span class="syntax-keyword">銳評</span><span class="syntax-string">「${牌手::名稱} 已紅溫」</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">6</span><span class="syntax-keyword">不然</span>
+<span class="code-line-number" aria-hidden="true">7</span>    <span class="syntax-keyword">銳評</span><span class="syntax-string">「紅溫值 ${指數}」</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">8</span><span class="syntax-keyword">收</span><span class="syntax-stop">。</span></code></pre></div>
+  <div class="doc-code"><div class="code-head"><span>預期輸出</span><button class="copy-code" type="button" aria-label="複製預期輸出">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="預期輸出" data-language="預期輸出"><code>紅溫值 60</code></pre></div>
+  <a class="button example-link" href="../playground/?example=紅溫值計算器">在 Playground 開啟此範例 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</figure></li><li><h2 id="段落-5">處理錯誤</h2>
+<p><code>examples/計算機.抽</code> 故意送入沒有定義的運算子，把自訂值擲出後由捕捉區塊處理。若直譯器偵測到不合法輸入，會提供穩定錯誤碼、實際位置和建議。改用 <code>--personality 抽象</code> 可查看抽象風格。</p><div class="doc-code"><div class="code-head"><span>Shell</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="Shell" data-language="Shell"><code>abstract run examples/計算機.抽
+abstract run examples/計算機.抽 --personality 抽象</code></pre></div>
+<figure class="walkthrough">
+  <figcaption>examples/計算機.抽</figcaption>
+  <div class="doc-code"><div class="code-head"><span>抽象</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="抽象" data-language="抽象"><code><span class="code-line-number" aria-hidden="true">1</span><span class="syntax-keyword">起手</span> 計算（符號，甲，乙）
+<span class="code-line-number" aria-hidden="true">2</span>    <span class="syntax-keyword">對號入座</span> 符號 <span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">3</span>    <span class="syntax-keyword">對上</span><span class="syntax-string">「+」</span><span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">4</span>        <span class="syntax-keyword">交卷</span> 甲 + 乙<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">5</span>    <span class="syntax-keyword">對上</span><span class="syntax-string">「-」</span><span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">6</span>        <span class="syntax-keyword">交卷</span> 甲 - 乙<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">7</span>    <span class="syntax-keyword">對上</span><span class="syntax-string">「*」</span><span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">8</span>        <span class="syntax-keyword">交卷</span> 甲 * 乙<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">9</span>    <span class="syntax-keyword">對上</span><span class="syntax-string">「/」</span><span class="syntax-keyword">就</span>
+<span class="code-line-number" aria-hidden="true">10</span>        <span class="syntax-keyword">交卷</span> 甲 / 乙<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">11</span>    <span class="syntax-keyword">不然</span>
+<span class="code-line-number" aria-hidden="true">12</span>        <span class="syntax-keyword">拉完了</span><span class="syntax-string">「運算子未定義」</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">13</span>    <span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">14</span><span class="syntax-keyword">收</span><span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">15</span><span class="syntax-keyword">試試</span>
+<span class="code-line-number" aria-hidden="true">16</span>    <span class="syntax-keyword">銳評</span> 計算（<span class="syntax-string">「*」</span>，<span class="syntax-number">6</span>，<span class="syntax-number">7</span>）<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">17</span>    <span class="syntax-keyword">銳評</span> 計算（<span class="syntax-string">「?」</span>，<span class="syntax-number">1</span>，<span class="syntax-number">2</span>）<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">18</span><span class="syntax-keyword">兜底</span> 原因
+<span class="code-line-number" aria-hidden="true">19</span>    <span class="syntax-keyword">銳評</span> 原因<span class="syntax-stop">。</span>
+<span class="code-line-number" aria-hidden="true">20</span><span class="syntax-keyword">收</span><span class="syntax-stop">。</span></code></pre></div>
+  <div class="doc-code"><div class="code-head"><span>預期輸出</span><button class="copy-code" type="button" aria-label="複製預期輸出">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="預期輸出" data-language="預期輸出"><code>42
+運算子未定義</code></pre></div>
+  <a class="button example-link" href="../playground/?example=計算機">在 Playground 開啟此範例 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+</figure></li></ol>
+    <nav class="doc-pager" aria-label="上一篇與下一篇"><a href="./" rel="prev" class="previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span><span>上一篇</span><strong>文件</strong></span></a><a href="./install.html" rel="next" class="next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span><span>下一篇</span><strong>安裝指南</strong></span></a></nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="../docs/changelog.html">0.2.0</a>
+      <a href="../docs/security.html">安全模型</a>
+      <a href="../LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../docs.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

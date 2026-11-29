@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>執行後端｜抽象</title>
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" type="image/svg+xml" href="../seal.svg">
+<script defer src="../language.js"></script><link rel="stylesheet" href="../exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="../" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="../docs/start.html">快速開始</a>
+      <a href="../docs/" aria-current="page">文件</a>
+      <a href="../playground/">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main class="shell docs" id="main">
+  <button class="button mobile-doc-menu" type="button" aria-controls="docs-drawer" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文件目錄</button>
+  <div class="sidebar-slot">
+    <aside class="docs-sidebar" aria-label="文件目錄">
+      <div class="search">
+        <label for="search">搜尋文件</label>
+        <div class="search-field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="找語法、模組或指令"></div>
+        <ul id="hits" aria-live="polite"></ul>
+      </div>
+      <nav aria-label="文件章節">
+        <a class="docs-index-link" href="./">文件總覽</a>
+        
+        <div class="nav-group"><h2>入門</h2>
+          <ul>
+            <li><a href="./start.html">快速開始</a></li>
+            <li><a href="./install.html">安裝指南</a></li>
+            <li><a href="./examples.html">程式範例</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>語言</h2>
+          <ul>
+            <li><a href="./syntax.html">語法參考與方言比較</a></li>
+            <li><a href="./spec.html">語言規格</a></li>
+            <li><a href="./library.html">標準函式庫</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>工具</h2>
+          <ul>
+            <li><a href="./packages.html">套件</a></li>
+            <li><a href="./tools.html">開發工具</a></li>
+            <li><a href="./migrate.html">0.1 遷移指南</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>參考</h2>
+          <ul>
+            <li><a href="./backends.html" aria-current="page">執行後端</a></li>
+            <li><a href="./benchmarks.html">效能測試</a></li>
+            <li><a href="./contribute.html">貢獻指南</a></li>
+            <li><a href="./changelog.html">版本更新</a></li>
+            <li><a href="./architecture.html">執行架構</a></li>
+            <li><a href="./security.html">安全模型</a></li>
+          </ul>
+        </div>
+      
+      </nav>
+    </aside>
+  </div>
+  <dialog id="docs-drawer" class="docs-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header"><strong id="drawer-title">文件目錄</strong><button class="icon-button drawer-close" type="button" aria-label="關閉文件目錄"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  </dialog>
+  <aside class="toc-slot" aria-label="本頁目錄"><details class="page-toc" open><summary>本頁目錄 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></summary><nav aria-label="本頁章節"><ul><li class="toc-level-2"><a href="#段落-2">參考直譯器</a></li><li class="toc-level-2"><a href="#段落-3">堆疊 VM</a></li><li class="toc-level-2"><a href="#段落-4">Python 與 JavaScript</a></li><li class="toc-level-2"><a href="#段落-5">WebAssembly</a></li><li class="toc-level-2"><a href="#段落-6">一致性測試</a></li></ul></nav></details></aside>
+  <article class="doc-article">
+<h1 id="段落-1">執行後端</h1>
+<h2 id="段落-2">參考直譯器</h2>
+<p>預設執行完整語言規格。錯誤代碼、來源位置、資源限額與模組權限定義以此實作為準。</p>
+<h2 id="段落-3">堆疊 VM</h2>
+<p>abstract run main.抽 --backend vm 執行位元碼。abstract disasm main.抽 查看指令與來源位置。abstract compile main.抽 輸出版本化位元碼 JSON。可用 compile --target ast 取得 AST 交換格式。</p>
+<p>已支援變數、常數、型別標註、標量、陣列與字典建立和索引讀取、整數與浮點運算、字串插值、分支、while、跳出和繼續、固定參數函式、遞迴、閉包、捕捉例外、標準模組與斷言。暫不支援逐個迴圈、解構、比對、收尾、預設與可變參數、結構、集合、切片、輸入、容器左值與自訂模組。未支援的功能回報 E4001。編譯產物可供檢查與反組譯，CLI 目前從來源編譯再執行。</p>
+<h2 id="段落-4">Python 與 JavaScript</h2>
+<p>abstract transpile main.抽 --target python 或 --target javascript 產生目標語言原始碼。可用 -o 指定檔案，並以 --source-map 指定 JSON 對映檔。兩者支援純量、固定參數的頂層函式、遞迴、變數、基本運算、條件、while、輸出、斷言與字串插值。超出子集會在編譯時提出 E4001。輸出只建議在受信任的本機環境執行，目標執行環境管理自己的步數、時限和記憶體。JavaScript 對浮點顯示採原生的最短表示，少數非整數的極端值可能與 Python 文字表示有差異。</p>
+<h2 id="段落-5">WebAssembly</h2>
+<p>abstract compile main.抽 --target wasm -o main.wasm 產生有效的 WebAssembly 1.0 二進位。初版可編譯有號 i32 純量、宣告、加減乘、變數讀取與輸出，並拒絕靜態可知的溢位。宿主以 env.print_i32 接收輸出，模組匯出 run。來源對映以函式指令位移對應抽象來源區間。此後端直接由 AST 發出 Wasm 指令。</p>
+<h2 id="段落-6">一致性測試</h2>
+<p>同一份可攜範例用直譯器、VM 及對應的原生目標程式比對輸出。在 VM 另比對回傳值、常數錯誤與例外代碼。差異測試包含隨機種子固定的運算組合，並測量實際執行而得的數字。</p>
+    <nav class="doc-pager" aria-label="上一篇與下一篇"><a href="./migrate.html" rel="prev" class="previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span><span>上一篇</span><strong>0.1 遷移指南</strong></span></a><a href="./benchmarks.html" rel="next" class="next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span><span>下一篇</span><strong>效能測試</strong></span></a></nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="../docs/changelog.html">0.2.0</a>
+      <a href="../docs/security.html">安全模型</a>
+      <a href="../LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../docs.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

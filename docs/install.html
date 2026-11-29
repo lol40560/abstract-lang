@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>安裝指南｜抽象</title>
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" type="image/svg+xml" href="../seal.svg">
+<script defer src="../language.js"></script><link rel="stylesheet" href="../exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="../" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="../docs/start.html">快速開始</a>
+      <a href="../docs/" aria-current="page">文件</a>
+      <a href="../playground/">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main class="shell docs" id="main">
+  <button class="button mobile-doc-menu" type="button" aria-controls="docs-drawer" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文件目錄</button>
+  <div class="sidebar-slot">
+    <aside class="docs-sidebar" aria-label="文件目錄">
+      <div class="search">
+        <label for="search">搜尋文件</label>
+        <div class="search-field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="找語法、模組或指令"></div>
+        <ul id="hits" aria-live="polite"></ul>
+      </div>
+      <nav aria-label="文件章節">
+        <a class="docs-index-link" href="./">文件總覽</a>
+        
+        <div class="nav-group"><h2>入門</h2>
+          <ul>
+            <li><a href="./start.html">快速開始</a></li>
+            <li><a href="./install.html" aria-current="page">安裝指南</a></li>
+            <li><a href="./examples.html">程式範例</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>語言</h2>
+          <ul>
+            <li><a href="./syntax.html">語法參考與方言比較</a></li>
+            <li><a href="./spec.html">語言規格</a></li>
+            <li><a href="./library.html">標準函式庫</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>工具</h2>
+          <ul>
+            <li><a href="./packages.html">套件</a></li>
+            <li><a href="./tools.html">開發工具</a></li>
+            <li><a href="./migrate.html">0.1 遷移指南</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>參考</h2>
+          <ul>
+            <li><a href="./backends.html">執行後端</a></li>
+            <li><a href="./benchmarks.html">效能測試</a></li>
+            <li><a href="./contribute.html">貢獻指南</a></li>
+            <li><a href="./changelog.html">版本更新</a></li>
+            <li><a href="./architecture.html">執行架構</a></li>
+            <li><a href="./security.html">安全模型</a></li>
+          </ul>
+        </div>
+      
+      </nav>
+    </aside>
+  </div>
+  <dialog id="docs-drawer" class="docs-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header"><strong id="drawer-title">文件目錄</strong><button class="icon-button drawer-close" type="button" aria-label="關閉文件目錄"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  </dialog>
+  <aside class="toc-slot" aria-label="本頁目錄"><details class="page-toc" open><summary>本頁目錄 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></summary><nav aria-label="本頁章節"><ul><li class="toc-level-2"><a href="#段落-2">命令列</a></li><li class="toc-level-2"><a href="#段落-3">編輯器</a></li><li class="toc-level-2"><a href="#段落-4">靜態官網</a></li></ul></nav></details></aside>
+  <article class="doc-article">
+<h1 id="段落-1">安裝指南</h1>
+<h2 id="段落-2">命令列</h2>
+<div class="callout tip"><strong>提示</strong><p>需要 Python 3.11、3.12 或 3.13。下載 wheel 後，在其所在目錄安裝。</p></div>
+<div class="doc-code"><div class="code-head"><span>Shell</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="Shell"><code>python3 -m pip install abstract_lang-0.2.0-py3-none-any.whl
+abstract --version
+</code></pre></div>
+<p>如果使用 Git 原始碼或解壓完整原始碼，則可執行 python3 -m pip install .。</p>
+<h2 id="段落-3">編輯器</h2>
+<p>桌面 VS Code 可用「從 VSIX 安裝」載入 abstract-lang-0.2.0.vsix。設定 abstract.python 為已安裝抽象的 Python 路徑，即可使用語言伺服器與來源除錯。其他 LSP 編輯器可把 abstract lsp 設為標準輸入／輸出語言伺服器。</p>
+<p>進階瀏覽器工作台仍由 OpenVSCode Server 提供。從完整原始碼執行 ./playground/start.sh。若自行取得未附二進位檔的原始碼，先執行 ./scripts/release.sh 產生套件。</p>
+<h2 id="段落-4">靜態官網</h2>
+<p>解壓站點 ZIP 後，使用 python3 -m http.server 8080 --bind 127.0.0.1 --directory 抽象網站，或把網站目錄放至靜態 HTTPS 主機。執行發生在訪客自己的瀏覽器。公開主機請保留 Wasm MIME type 為 application/wasm，JavaScript 為 text/javascript。分享資訊放在 URL 片段內，請用 HTTPS 讓瀏覽器可使用剪貼簿。</p>
+<p>建置網站使用 npm ci 及 npm run build（website 目錄），需先用 npm ci 準備 vscode-extension 目錄的共用 Worker 相依套件。</p>
+    <nav class="doc-pager" aria-label="上一篇與下一篇"><a href="./start.html" rel="prev" class="previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span><span>上一篇</span><strong>快速開始</strong></span></a><a href="./examples.html" rel="next" class="next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span><span>下一篇</span><strong>程式範例</strong></span></a></nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="../docs/changelog.html">0.2.0</a>
+      <a href="../docs/security.html">安全模型</a>
+      <a href="../LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../docs.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

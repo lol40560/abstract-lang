@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>抽象 Abstract Lang</title>
+  <script src="./theme.js"></script>
+  <link rel="preload" href="./fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="./site.css">
+  <link rel="icon" type="image/svg+xml" href="./seal.svg">
+<script defer src="./language.js"></script><link rel="stylesheet" href="./exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="./" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="./docs/start.html">快速開始</a>
+      <a href="./docs/">文件</a>
+      <a href="./playground/">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main id="main" class="shell home">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <h1 id="hero-title"><span class="hero-character">抽象</span><span class="hero-tagline">一門不太正經的正經程式語言。</span></h1>
+      <p>用繁體中文寫程式。文言、白話、抽象三種方言可以混寫，由同一個直譯器執行。</p>
+      <div class="hero-actions">
+        <a class="button primary" href="./playground/">開啟 Playground <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+        <a class="button" href="./docs/start.html">讀快速開始</a>
+      </div>
+    </div>
+    <section class="lab demo-lab" aria-label="程式編輯與執行" data-lab data-expanded="false" data-state="idle">
+      <div class="demo-top">
+        <span class="file"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6zM14 3v5h4"/></svg>程式.抽</span>
+        <div class="dialect-controls" role="group" aria-label="費氏數列方言">
+          <button type="button" data-dialect="文言" aria-pressed="true">文言</button>
+          <button type="button" data-dialect="白話" aria-pressed="false">白話</button>
+          <button type="button" data-dialect="抽象" aria-pressed="false">抽象</button>
+        </div>
+      </div>
+      <div id="editor" class="editor-host"></div>
+      <div class="demo-actions">
+        <label class="tool-select"><span>範例</span><select id="example" aria-label="範例"></select></label>
+        <div class="run-actions"><button id="run" class="button primary" type="button" aria-keyshortcuts="Control+Enter Meta+Enter"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 4 12 8-12 8V4Z" fill="currentColor" stroke="none"/></svg>執行</button>
+      <button id="stop" class="button" type="button" disabled><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor" stroke="none"/></svg>停止</button></div>
+      </div>
+      <div class="result demo-result" aria-label="執行結果">
+        <div class="result-head"><strong>輸出</strong><span id="status" role="status">尚未執行</span></div>
+        <div class="output-content">
+          <pre id="result" tabindex="0" aria-label="執行輸出"></pre>
+          <p class="result-empty">尚未交卷。</p>
+          <p class="result-progress" aria-hidden="true">閱卷中…</p>
+        </div>
+      </div>
+    </section>
+  </section>
+  <section class="reading" aria-labelledby="dialects-title">
+    <div class="section-heading">
+      <h2 id="dialects-title">同一個程式，三種說法。</h2>
+      <a class="text-action" href="./docs/syntax.html">查看方言對照 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </div>
+    <div class="dialect-strip">
+      <div><h3>文言</h3><span class="margin-note">詞雅，意已達。</span><pre><code><span class="syntax-keyword">曰</span><span class="syntax-string">「你好，世界」</span><span class="syntax-stop">。</span></code></pre></div>
+      <div><h3>白話</h3><span class="margin-note">尚能讀懂。</span><pre><code><span class="syntax-keyword">輸出</span><span class="syntax-string">「你好，世界」</span><span class="syntax-stop">。</span></code></pre></div>
+      <div><h3>抽象</h3><span class="margin-note">閱畢，沉默。</span><pre><code><span class="syntax-keyword">銳評</span><span class="syntax-string">「你好，世界」</span><span class="syntax-stop">。</span></code></pre></div>
+    </div>
+  </section>
+  <section class="reading resources" aria-labelledby="resources-title">
+    <div class="section-heading"><h2 id="resources-title">深入一點。</h2></div>
+    <div class="resource-grid">
+      <a class="resource-card" href="./docs/install.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/></svg><span><strong>安裝與本機執行</strong><span>在命令列、編輯器或本機網頁開始寫抽象。</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <a class="resource-card" href="./docs/spec.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v15m0-15C9 3 5 3 3 4v15c3-1 6-1 9 2 3-3 6-3 9-2V4c-2-1-6-1-9 2Z"/></svg><span><strong>語言規格</strong><span>查閱型別、作用域、控制流程與模組。</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <a class="resource-card" href="./docs/library.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h4v16H4zm6 0h4v16h-4zm6 1 3-1 4 15-3 1z"/></svg><span><strong>標準函式庫</strong><span>查閱算數、文字、資料等內建模組與函式。</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+      <a class="resource-card" href="./docs/migrate.html"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15m-4-4 4 4-4 4m5 4H5m4-4-4 4 4 4"/></svg><span><strong>從 0.1 遷移</strong><span>檢查相容模式，預覽並轉換舊版程式。</span></span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="./docs/changelog.html">0.2.0</a>
+      <a href="./docs/security.html">安全模型</a>
+      <a href="./LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="./play.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

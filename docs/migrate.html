@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>0.1 遷移指南｜抽象</title>
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" type="image/svg+xml" href="../seal.svg">
+<script defer src="../language.js"></script><link rel="stylesheet" href="../exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="../" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="../docs/start.html">快速開始</a>
+      <a href="../docs/" aria-current="page">文件</a>
+      <a href="../playground/">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main class="shell docs" id="main">
+  <button class="button mobile-doc-menu" type="button" aria-controls="docs-drawer" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文件目錄</button>
+  <div class="sidebar-slot">
+    <aside class="docs-sidebar" aria-label="文件目錄">
+      <div class="search">
+        <label for="search">搜尋文件</label>
+        <div class="search-field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="找語法、模組或指令"></div>
+        <ul id="hits" aria-live="polite"></ul>
+      </div>
+      <nav aria-label="文件章節">
+        <a class="docs-index-link" href="./">文件總覽</a>
+        
+        <div class="nav-group"><h2>入門</h2>
+          <ul>
+            <li><a href="./start.html">快速開始</a></li>
+            <li><a href="./install.html">安裝指南</a></li>
+            <li><a href="./examples.html">程式範例</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>語言</h2>
+          <ul>
+            <li><a href="./syntax.html">語法參考與方言比較</a></li>
+            <li><a href="./spec.html">語言規格</a></li>
+            <li><a href="./library.html">標準函式庫</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>工具</h2>
+          <ul>
+            <li><a href="./packages.html">套件</a></li>
+            <li><a href="./tools.html">開發工具</a></li>
+            <li><a href="./migrate.html" aria-current="page">0.1 遷移指南</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>參考</h2>
+          <ul>
+            <li><a href="./backends.html">執行後端</a></li>
+            <li><a href="./benchmarks.html">效能測試</a></li>
+            <li><a href="./contribute.html">貢獻指南</a></li>
+            <li><a href="./changelog.html">版本更新</a></li>
+            <li><a href="./architecture.html">執行架構</a></li>
+            <li><a href="./security.html">安全模型</a></li>
+          </ul>
+        </div>
+      
+      </nav>
+    </aside>
+  </div>
+  <dialog id="docs-drawer" class="docs-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header"><strong id="drawer-title">文件目錄</strong><button class="icon-button drawer-close" type="button" aria-label="關閉文件目錄"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  </dialog>
+  <aside class="toc-slot" aria-label="本頁目錄"><details class="page-toc" open><summary>本頁目錄 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></summary><nav aria-label="本頁章節"><ul><li class="toc-level-2"><a href="#段落-2">相容模式</a></li><li class="toc-level-2"><a href="#段落-3">預覽和寫回</a></li><li class="toc-level-2"><a href="#段落-4">自訂方言</a></li><li class="toc-level-2"><a href="#段落-5">用詞決策</a></li></ul></nav></details></aside>
+  <article class="doc-article">
+<h1 id="段落-1">0.1 遷移指南</h1>
+<h2 id="段落-2">相容模式</h2>
+<p>0.2 預設同時接受舊別名與新拼法。原本把新版保留字當作識別字的程式，請先以 abstract run main.抽 --syntax 0.1 執行。專案根目錄的抽象.json 可指定語法為 0.1、0.2 或 auto。</p>
+<h2 id="段落-3">預覽和寫回</h2>
+<div class="doc-code"><div class="code-head"><span>Shell</span><button class="copy-code" type="button" aria-label="複製程式碼">複製</button><span class="visually-hidden" role="status"></span></div><pre tabindex="0" aria-label="Shell"><code>abstract migrate main.抽 --from 0.1 --to 0.2 --dry-run
+abstract migrate . --from 0.1 --to 0.2 --write --diff
+</code></pre></div>
+<p>預設只輸出差異。寫回前解析全批來源，用新版嚴格語法重新解析並比對 AST。遷移保留註解及字串常值，並用反引號保護與新版詞彙衝突的識別字。寫回時為每個改動的來源建立 .v0.1.bak。既有備份會使寫回停止。</p>
+<h2 id="段落-4">自訂方言</h2>
+<p>在抽象.json 用「別名套件」欄位放入 JSON 陣列。每個物件有名稱、x.y.z 版本及別名映射。映射的鍵為 EBNF 記號，例如 PRINT 或 ASSERT，值為合法識別字清單。可以同時啟用多套，衝突會報錯；以「實驗」為輸出方言時採用先啟用的首選拼法。Playground 的方言設定也可匯入和匯出同樣的 JSON 設定。</p>
+<h2 id="段落-5">用詞決策</h2>
+<p>B 站的遊戲與英雄聯盟排行用「銳評」帶出主觀評價，用「拉完了」表示評級的最低一檔。0.2 分別把兩者指定給輸出和拋出例外。抖音的遊戲陪玩討論中也可見「兜底」用於承擔出錯後的責任，適合放在捕捉分支。這些來源是語境樣本。 <a href="https://www.bilibili.com/video/BV1JbsJ6HEi5/">2026 遊戲排行</a> · <a href="https://www.bilibili.com/video/BV16aZeBrEie/">英雄聯盟 AD 評級</a> · <a href="https://www.douyin.com/video/7623816659349835023">遊戲陪玩討論</a></p>
+<p>「我要驗牌」是本語言保留的斷言拼法。假值仍為「並非」；「寄」只跳出迴圈。候選詞「補位」可用來描述預設分支，「重開」適合除錯指令提示，「有一說一」可用於自訂輸出。這些詞沒有加入全域保留字。</p>
+<p>直播切片中的「零幀起手」表示一上來就出招，讓「起手」放在函式宣告開頭仍有清楚的動作感。候選詞「零幀」「補位」「重開」可以供詞庫或專案別名試驗，是否入語法仍看是否有單一、可理解的操作。 <a href="https://www.bilibili.com/video/BV1a9Tq6jExE/">有種杯直播切片</a> · <a href="https://www.bilibili.com/video/BV16vErzLEaN/">2025 直播剪輯</a></p>
+<p>貼吧的拳皇線上賽與 CS 社群評分，也把「拉完了」當作最低評語；它出現在這些遊戲討論中，語氣適合程式自行表達失敗。「夯完了」亦見於評分語境，可作為詞庫的評價候選。 <a href="https://tieba.baidu.com/p/10861155685?fr=good">拳皇 97 吧</a> · <a href="https://tieba.baidu.com/p/10468181662">CSGO 吧皮膚打分</a></p>
+    <nav class="doc-pager" aria-label="上一篇與下一篇"><a href="./tools.html" rel="prev" class="previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span><span>上一篇</span><strong>開發工具</strong></span></a><a href="./backends.html" rel="next" class="next"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"/></svg><span><span>下一篇</span><strong>執行後端</strong></span></a></nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="../docs/changelog.html">0.2.0</a>
+      <a href="../docs/security.html">安全模型</a>
+      <a href="../LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../docs.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

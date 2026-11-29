@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="抽象 Abstract Lang，支援繁體中文與多方言的開源程式語言。">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; font-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; worker-src blob:; connect-src 'self'; img-src 'self' blob: data:; base-uri 'none'; form-action 'none'">
+  <title>安全模型｜抽象</title>
+  <script src="../theme.js"></script>
+  <link rel="preload" href="../fonts/noto-serif-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../fonts/noto-sans-tc.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../tokens.css">
+  <link rel="stylesheet" href="../site.css">
+  <link rel="icon" type="image/svg+xml" href="../seal.svg">
+<script defer src="../language.js"></script><link rel="stylesheet" href="../exam.css"></head>
+<body>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-header">
+  <div class="shell top">
+    <a class="brand" href="../" aria-label="抽象 Abstract Lang 首頁"><b>抽象</b><span>Abstract Lang</span></a>
+    <nav aria-label="主導覽">
+      <a href="../docs/start.html">快速開始</a>
+      <a href="../docs/" aria-current="page">文件</a>
+      <a href="../playground/">Playground</a>
+    </nav>
+    <label class="language-switch">文體 <select id="ui-language" aria-label="介面文體"><option>白話</option><option>文言</option><option>抽象</option></select></label><button class="theme-toggle icon-button" type="button" aria-label="深色模式" aria-pressed="false" title="切換明暗模式"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 14.5A9 9 0 0 1 9.5 3.2 9 9 0 1 0 20.8 14.5Z"/></svg></button>
+  </div>
+</header>
+<main class="shell docs" id="main">
+  <button class="button mobile-doc-menu" type="button" aria-controls="docs-drawer" aria-expanded="false"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>文件目錄</button>
+  <div class="sidebar-slot">
+    <aside class="docs-sidebar" aria-label="文件目錄">
+      <div class="search">
+        <label for="search">搜尋文件</label>
+        <div class="search-field"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg><input id="search" type="search" placeholder="找語法、模組或指令"></div>
+        <ul id="hits" aria-live="polite"></ul>
+      </div>
+      <nav aria-label="文件章節">
+        <a class="docs-index-link" href="./">文件總覽</a>
+        
+        <div class="nav-group"><h2>入門</h2>
+          <ul>
+            <li><a href="./start.html">快速開始</a></li>
+            <li><a href="./install.html">安裝指南</a></li>
+            <li><a href="./examples.html">程式範例</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>語言</h2>
+          <ul>
+            <li><a href="./syntax.html">語法參考與方言比較</a></li>
+            <li><a href="./spec.html">語言規格</a></li>
+            <li><a href="./library.html">標準函式庫</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>工具</h2>
+          <ul>
+            <li><a href="./packages.html">套件</a></li>
+            <li><a href="./tools.html">開發工具</a></li>
+            <li><a href="./migrate.html">0.1 遷移指南</a></li>
+          </ul>
+        </div>
+        <div class="nav-group"><h2>參考</h2>
+          <ul>
+            <li><a href="./backends.html">執行後端</a></li>
+            <li><a href="./benchmarks.html">效能測試</a></li>
+            <li><a href="./contribute.html">貢獻指南</a></li>
+            <li><a href="./changelog.html">版本更新</a></li>
+            <li><a href="./architecture.html">執行架構</a></li>
+            <li><a href="./security.html" aria-current="page">安全模型</a></li>
+          </ul>
+        </div>
+      
+      </nav>
+    </aside>
+  </div>
+  <dialog id="docs-drawer" class="docs-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-header"><strong id="drawer-title">文件目錄</strong><button class="icon-button drawer-close" type="button" aria-label="關閉文件目錄"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+  </dialog>
+  <aside class="toc-slot" aria-label="本頁目錄"><details class="page-toc" open><summary>本頁目錄 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m8 10 4 4 4-4"/></svg></summary><nav aria-label="本頁章節"><ul><li class="toc-level-2"><a href="#段落-2">語言及瀏覽器</a></li><li class="toc-level-2"><a href="#段落-3">命令列</a></li><li class="toc-level-2"><a href="#段落-4">回報</a></li><li class="toc-level-2"><a href="#段落-5">0.2.0 靜態公開體驗與倉庫</a></li></ul></nav></details></aside>
+  <article class="doc-article">
+<h1 id="段落-1">安全模型</h1>
+<h2 id="段落-2">語言及瀏覽器</h2>
+<p>抽象原始碼只交給自己的詞法、文法和直譯器。標準函式與執行環境之間使用明確的型別與權限邊界。程式無法以語言內建機制任意呼叫 Python、JavaScript、宿主程序或 O/S API。</p>
+<p>實驗室在 Webview 的專用 Web Worker 中執行直譯器。擴充套件封裝 Wasm、Python 標準庫及抽象套件。網路權限、檔案權限及實際時鐘關閉，非標準模組僅從有限的工作區來源快照取得。頁面的 CSP 限制資源來源，Worker 的載入器只讀取封裝資源，程式輸出以純文字呈現。OpenVSCode Server 的原生 Webview 啟動頁仍依上游的 CDN 設定。步數、執行時間、配置估算、集合大小、輸出位元組和呼叫深度有額度。停止會終止 Worker，下次要求重新載入。配置是累計的保守近似值，V8、Python 與 Wasm 仍由瀏覽器管理；沒有硬性記憶體隔離保證。</p>
+<div class="callout warning"><strong>警告</strong><p>Docker 範例限本機回環介面。OpenVSCode Server 工作區本身是開發環境，提供 VS Code 的終端機和擴充能力。公開部署需要自行採用存取控制與隔離，且需對各工作區設定信任界線。</p></div>
+<h2 id="段落-3">命令列</h2>
+<p>預設允許解析同專案抽象模組與實際時鐘。--isolated 關閉專案匯入、檔案能力、HTTP 及實際時鐘。只有在指定 --allow-file 根目錄後才能讀寫檔案；路徑會解析並檢查根目錄。此能力假設目錄由執行者控制；若同時遭改動或含裝置及命名管道，需另外以宿主隔離。--allow-net 啟用 HTTP/HTTPS，僅供受信任的程式使用；會尊重宿主網路可達範圍、可能接觸內部位址，且停用自動重新導向。同步輸入、檔案及網路作業可暫時阻塞，命令列的時間額度由直譯器合作執行。</p>
+<p>除錯監看僅允許名稱、常值、成員、純運算及索引等唯讀操作，獨立限額。擴充主機逐步除錯採隔離模式且要求受信任工作區。哈基包用 SHA-256 驗證已鎖定的檔案內容；取得來源與鎖定檔本身的信任仍由使用者管理。</p>
+<h2 id="段落-4">回報</h2>
+<p>請描述版本、執行介面、最小來源與實際結果。若是尚未修補的安全問題，請透過維護者的私下管道回報，避免附帶個資、憑證或私有原始碼。</p>
+<h2 id="段落-5">0.2.0 靜態公開體驗與倉庫</h2>
+<div class="callout note"><strong>注意</strong><p>公開 Playground 的程式碼、設定與分享片段留在瀏覽器。靜態站點和私有 OpenVSCode 工作台為不同部署產物。兩種瀏覽器後端均沿用指令或 AST 步數、檔案、網路與公開資源限制，停止直接終止執行緒。記憶體用量仍為保守估算。轉譯輸出由其宿主執行，繼承宿主權限。</p></div>
+<p>本機倉庫檢查名稱、版本、大小、資料路徑與完整性，發行端需要憑證。倉庫只接受來源及清單，安裝後不執行宿主腳本。倉庫管理者仍應控制倉庫目錄讀寫權。公開匿名上傳、多帳號及簽章信任鏈尚未納入。</p>
+<p>安全問題可請專案維護者提供私下通報方式。GitHub 倉庫建立並啟用私下弱點回報後，可使用該功能。</p>
+    <nav class="doc-pager" aria-label="上一篇與下一篇"><a href="./architecture.html" rel="prev" class="previous"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5m6-6-6 6 6 6"/></svg><span><span>上一篇</span><strong>執行架構</strong></span></a></nav>
+  </article>
+</main>
+<footer class="site-footer">
+  <div class="shell footer">
+    <span class="footer-brand">抽象 <span>Abstract Lang</span></span>
+    <nav aria-label="頁尾">
+      <a href="../docs/changelog.html">0.2.0</a>
+      <a href="../docs/security.html">安全模型</a>
+      <a href="../LICENSE">MIT</a>
+      <a href="https://github.com/lol40560/abstract-lang">GitHub 專案 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </nav>
+  </div>
+</footer>
+<script type="module" src="../docs.js"></script>
+<svg aria-hidden="true" width="0" height="0" style="position:absolute"><filter id="paper-grain"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><filter id="seal-bleed"><feTurbulence baseFrequency=".08" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale=".65"/></filter><filter id="ink-bleed"><feTurbulence baseFrequency=".03" numOctaves="2" seed="8" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="2"/></filter></svg></body>
+</html>

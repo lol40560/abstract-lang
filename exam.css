@@ -33,8 +33,17 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;opa
 .cm-editor .cm-cursor{border-color:var(--ink)}.cm-editor .cm-gutters{color:var(--muted)}
 .cm-editor .cm-line span{filter:brightness(.53) saturate(1.2)}
 :root[data-theme=dark] .cm-editor .cm-line span{filter:none}
-.cm-editor .cm-error-line{background:transparent;outline:2px solid var(--accent);outline-offset:-3px;border-radius:50%}
-.cm-editor .cm-error-location{color:var(--link);border-color:var(--accent)}
+.cm-editor .cm-line.cm-error-line {
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  outline: none;
+  border-radius: 0;
+}
+.cm-editor .cm-error-location {
+  color: inherit;
+  border-bottom: 0;
+  text-decoration: underline wavy var(--accent);
+  text-underline-offset: .2em;
+}
 .demo-actions,.demo-result,.settings,.play-result{border-color:var(--line)}
 .demo-result{background:var(--paper-soft);border-radius:0}.result-empty,.result-progress{color:var(--muted)}
 .lab[data-state=error] #status,.lab[data-state=error] #result{color:var(--link)}.lab[data-state=success] #status,.lab[data-state=running] #status{color:var(--ink)}
